@@ -87,8 +87,10 @@ export async function buscarSimuladoAdmin(id) {
 }
 
 export async function listarQuestoesAdmin(simuladoId) {
-    const id = validarId(simuladoId, 'simulado');
-    return chamarApiAdmin(`/questoes-simulados?simuladoId=${id}`);
+    const caminho = simuladoId === undefined
+        ? '/questoes-simulados'
+        : `/questoes-simulados?simuladoId=${validarId(simuladoId, 'simulado')}`;
+    return chamarApiAdmin(caminho);
 }
 
 export async function criarQuestao(dados) {

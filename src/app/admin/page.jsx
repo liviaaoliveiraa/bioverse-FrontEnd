@@ -1,7 +1,8 @@
-import { ArrowRight, BookOpen, FileText, Newspaper, Users } from 'lucide-react';
+import { ArrowRight, ClipboardList, Newspaper } from 'lucide-react';
 import Link from 'next/link';
 import { requireAdmin } from '../lib/auth.js';
 import { listarNoticiasAdmin } from './noticias/actions.js';
+import { listarQuestoesAdmin } from './simulados/actions.js';
 import styles from './admin.module.css';
 
 function extrairNoticias(resposta) {
@@ -19,25 +20,69 @@ function publicado(noticia) {
     return Boolean(noticia.publicado ?? noticia.publicada ?? noticia.status === 'publicada');
 }
 
+function extrairQuestoes(resposta) {
+    const questoes = resposta?.questoes;
+    if (!Array.isArray(questoes)) {
+        throw new Error('A API retornou uma lista de questões em formato inválido.');
+    }
+    if (questoes.some((questao) => (
+        !questao
+        || !Number.isInteger(questao.id)
+        || !Number.isInteger(questao.simuladoId)
+        || typeof questao.enunciado !== 'string'
+        || !questao.enunciado.trim()
+        || !Number.isInteger(questao.ordem)
+    ))) {
+        throw new Error('A API retornou uma questão com dados inválidos.');
+    }
+    return questoes;
+}
+
 export default async function AdminPage() {
     await requireAdmin();
 
     let noticias = [];
+    let questoes = [];
     let erroNoticias = '';
-    try {
-        noticias = extrairNoticias(await listarNoticiasAdmin());
-    } catch (erro) {
-        erroNoticias = erro instanceof Error ? erro.message : 'Não foi possível carregar as notícias.';
+    let erroQuestoes = '';
+    const [resultadoNoticias, resultadoQuestoes] = await Promise.allSettled([
+        listarNoticiasAdmin(),
+        listarQuestoesAdmin(),
+    ]);
+
+    if (resultadoNoticias.status === 'fulfilled') {
+        try {
+            noticias = extrairNoticias(resultadoNoticias.value);
+        } catch (erro) {
+            erroNoticias = erro instanceof Error ? erro.message : 'Não foi possível carregar as notícias.';
+        }
+    } else {
+        erroNoticias = resultadoNoticias.reason instanceof Error
+            ? resultadoNoticias.reason.message
+            : 'Não foi possível carregar as notícias.';
+    }
+
+    if (resultadoQuestoes.status === 'fulfilled') {
+        try {
+            questoes = extrairQuestoes(resultadoQuestoes.value);
+        } catch (erro) {
+            erroQuestoes = erro instanceof Error ? erro.message : 'Não foi possível carregar as questões.';
+        }
+    } else {
+        erroQuestoes = resultadoQuestoes.reason instanceof Error
+            ? resultadoQuestoes.reason.message
+            : 'Não foi possível carregar as questões.';
     }
 
     const recentes = [...noticias]
         .sort((a, b) => Date.parse(b.data || 0) - Date.parse(a.data || 0))
         .slice(0, 5);
+    const questoesRecentes = [...questoes]
+        .sort((a, b) => b.id - a.id)
+        .slice(0, 5);
     const estatisticas = [
         { label: 'Notícias cadastradas', value: erroNoticias ? '—' : noticias.length, Icon: Newspaper, note: 'Total registrado no portal' },
-        { label: 'Matérias', value: '—', Icon: BookOpen, note: 'Aguardando endpoint da API' },
-        { label: 'Conteúdos publicados', value: '—', Icon: FileText, note: 'Aguardando endpoint da API' },
-        { label: 'Usuários cadastrados', value: '—', Icon: Users, note: 'Cadastro de alunos não integrado' },
+        { label: 'Questões criadas', value: erroQuestoes ? '—' : questoes.length, Icon: ClipboardList, note: 'Total cadastrado nos simulados' },
     ];
 
     return (
@@ -50,6 +95,7 @@ export default async function AdminPage() {
             </div>
 
             {erroNoticias && <div className={styles.errorState} role="alert">Não foi possível carregar os dados das notícias. {erroNoticias}</div>}
+            {erroQuestoes && <div className={styles.errorState} role="alert">Não foi possível carregar os dados das questões. {erroQuestoes}</div>}
 
             <section className={styles.statsGrid} aria-label="Resumo do portal">
                 {estatisticas.map(({ label, value, Icon, note }) => (
@@ -78,6 +124,20 @@ export default async function AdminPage() {
                         <span className={`${styles.statusBadge} ${!publicado(noticia) ? styles.statusDraft : ''}`}>{publicado(noticia) ? 'Publicada' : 'Rascunho'}</span>
                     </div>
                 )) : !erroNoticias && <p className={styles.emptyState}>Cadastre a primeira notícia do portal para começar.</p>}
+            </section>
+
+            <section className={`${styles.panel} ${styles.recentQuestionsPanel}`}>
+                <div className={styles.panelHeading}>
+                    <h2>Questões recentes</h2>
+                    <Link className={styles.textLink} href="/admin/simulados">Ver todas <ArrowRight size={14} /></Link>
+                </div>
+                {questoesRecentes.length ? questoesRecentes.map((questao) => (
+                    <div className={styles.recentRow} key={questao.id}>
+                        <span className={styles.recentTitle}>{questao.enunciado}</span>
+                        <span className={styles.mutedText}>Simulado #{questao.simuladoId}</span>
+                        <span className={styles.statusBadge}>Questão {questao.ordem}</span>
+                    </div>
+                )) : !erroQuestoes && <p className={styles.emptyState}>Ainda não há questões cadastradas.</p>}
             </section>
         </>
     );
