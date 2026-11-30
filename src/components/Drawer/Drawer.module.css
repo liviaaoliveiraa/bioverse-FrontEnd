@@ -98,6 +98,27 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-color: #d987ad var(--bg);
+  scrollbar-width: thin;
+}
+
+.nav::-webkit-scrollbar {
+  width: 8px;
+}
+
+.nav::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.nav::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+  background: #d987ad;
+}
+
+.nav::-webkit-scrollbar-thumb:hover {
+  background: #b85f89;
 }
 
 .link {
