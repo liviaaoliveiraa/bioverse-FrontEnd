@@ -1,0 +1,338 @@
+.pagina {
+    min-height: 100vh;
+    background: #f8f3df;
+    color: #344b35;
+    font-family: 'Nunito', sans-serif;
+    overflow: hidden;
+    margin-top: -88px;
+}
+
+.hero {
+    position: relative;
+    height: 510px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #e9e4c9;
+}
+
+.heroConteudo {
+    position: relative;
+    z-index: 2;
+    width: min(750px, 90%);
+    padding: 35px;
+    border: 3px solid #587b60;
+    border-radius: 14px;
+    background: rgba(255, 248, 228, 0.92);
+    text-align: center;
+    box-shadow: 7px 7px 0 rgba(52, 75, 53, 0.25);
+}
+
+.etiqueta,
+.subtitulo {
+    color: #71834e;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+}
+
+.heroConteudo h1 {
+    margin: 13px 0;
+    color: #344b35;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 900;
+}
+
+.heroConteudo p {
+    max-width: 570px;
+    margin: 0 auto;
+    color: #53644c;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.botao {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 23px;
+    border: 2px solid #344b35;
+    border-radius: 7px;
+    background: #89945a;
+    color: #fff8e4;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 #344b35;
+    transition: 0.2s;
+}
+
+.botao:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #344b35;
+}
+
+.conteudo {
+    position: relative;
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.projeto {
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr;
+    align-items: center;
+    gap: 45px;
+    padding: 90px 0;
+}
+
+.projetoTexto h2,
+.tituloSecao h2,
+.final h2 {
+    margin: 12px 0 18px;
+    color: #344b35;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 900;
+}
+
+.projetoTexto p,
+.objetivo p,
+.tituloSecao p,
+.professorCard p,
+.final p {
+    color: #59694f;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.objetivo {
+    padding: 30px;
+    border: 2px solid #71834e;
+    border-radius: 12px;
+    background: #e7ebd4;
+    box-shadow: 5px 5px 0 #c4cda7;
+}
+
+.flor {
+    color: #a47d82;
+    font-size: 38px;
+}
+
+.objetivo h3 {
+    margin: 10px 0;
+    font-size: 23px;
+}
+
+.equipe,
+.professores {
+    padding: 45px 0 75px;
+}
+
+.tituloSecao {
+    max-width: 680px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.tituloSecao p {
+    margin: 0;
+}
+
+.gradeEquipe {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+}
+
+.cardMembro {
+    width: 245px;
+    flex: 0 1 245px;
+    overflow: hidden;
+    border: 2px solid #71834e;
+    border-radius: 12px;
+    background: #fffaf0;
+    box-shadow: 4px 5px 0 #c4cda7;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cardMembro:hover {
+    transform: translateY(-5px);
+    box-shadow: 5px 9px 0 #c4cda7;
+}
+
+.fotoArea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 155px;
+    background: #e7ebd4;
+}
+
+.foto,
+.fotoFallback {
+    width: 100px;
+    height: 100px;
+    border: 3px solid #71834e;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.fotoFallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d6dfbd;
+    color: #53694a;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.infoMembro {
+    padding: 20px 17px;
+    text-align: center;
+}
+
+.infoMembro h3 {
+    margin: 0 0 9px;
+    color: #344b35;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.funcao {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 5px;
+    background: #e7ebd4;
+    color: #587b60;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.infoMembro p {
+    margin: 14px 0 0;
+    color: #59694f;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.professoresGrade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.professorCard {
+    padding: 28px;
+    border: 2px solid #71834e;
+    border-radius: 12px;
+    background: #fffaf0;
+    box-shadow: 5px 5px 0 #c4cda7;
+}
+
+.professorCard > span {
+    color: #a47d82;
+    font-size: 28px;
+}
+
+.professorCard h3 {
+    margin: 10px 0;
+    color: #344b35;
+    font-size: 22px;
+}
+
+.final {
+    margin: 35px 0 45px;
+    padding: 40px 30px;
+    border: 2px solid #71834e;
+    border-radius: 12px;
+    background: #e7ebd4;
+    text-align: center;
+    box-shadow: 5px 5px 0 #c4cda7;
+}
+
+.final p {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.tecnologias span {
+    padding: 8px 15px;
+    border: 2px solid #71834e;
+    border-radius: 6px;
+    background: #fffaf0;
+    color: #344b35;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.rodape {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 25px 10px;
+    color: #53694a;
+    font-weight: 800;
+    text-align: center;
+}
+
+.rodape span {
+    color: #a47d82;
+}
+
+.rodape p {
+    margin: 0;
+}
+
+@media (max-width: 800px) {
+    .projeto {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 65px 0;
+    }
+
+    .cardMembro {
+        flex-basis: 220px;
+    }
+}
+
+@media (max-width: 550px) {
+    .hero {
+        height: 440px;
+    }
+
+    .heroConteudo {
+        padding: 25px 18px;
+    }
+
+    .heroConteudo p {
+        font-size: 15px;
+    }
+
+    .conteudo {
+        width: min(100% - 30px, 1120px);
+    }
+
+    .professoresGrade {
+        grid-template-columns: 1fr;
+    }
+
+    .cardMembro {
+        flex-basis: 100%;
+        max-width: 330px;
+    }
+
+    .final {
+        padding: 30px 18px;
+    }
+}
