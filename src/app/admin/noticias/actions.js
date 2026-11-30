@@ -1,49 +1,7 @@
 'use server';
 
-import { auth } from '@clerk/nextjs/server';
-import axios from 'axios';
 import { revalidatePath } from 'next/cache';
-import { API_URL } from '../../lib/api.js';
-import { requireAdmin } from '../../lib/auth.js';
-
-async function chamarApi(caminho, metodo = 'GET', dados) {
-    await requireAdmin();
-    const { getToken } = await auth();
-    const token = await getToken();
-
-    if (!token) {
-        throw new Error('Não foi possível obter a sessão de autenticação.');
-    }
-
-    const apiKey = process.env.API_KEY?.trim();
-    if (!apiKey) {
-        throw new Error(
-            'API_KEY não configurada. Defina essa variável no ambiente do servidor.',
-        );
-    }
-
-    try {
-        const resposta = await axios({
-            url: `${API_URL}${caminho}`,
-            method: metodo,
-            data: dados,
-            headers: {
-                Authorization: `Bearer ${token}`,
-                'x-api-key': apiKey,
-                'Content-Type': 'application/json',
-            },
-        });
-        return resposta.data;
-    } catch (erro) {
-        if (axios.isAxiosError(erro)) {
-            const detalhe = erro.response?.data?.message
-                || erro.response?.data?.error
-                || erro.message;
-            throw new Error(`Falha na API (${erro.response?.status || 'sem resposta'}): ${detalhe}`);
-        }
-        throw erro;
-    }
-}
+import { chamarApiAdmin } from '../adminApi.js';
 
 function validarNoticia(dados) {
     if (!dados?.titulo?.trim() || !dados.resumo?.trim() || !dados.data) {
@@ -52,7 +10,7 @@ function validarNoticia(dados) {
 }
 
 export async function listarNoticiasAdmin() {
-    return chamarApi('/noticias');
+    return chamarApiAdmin('/noticias');
 }
 
 export async function listarCategoriasNoticiasAdmin() {
@@ -71,12 +29,12 @@ export async function listarCategoriasNoticiasAdmin() {
 
 export async function buscarNoticiaAdmin(id) {
     if (!id) throw new Error('Identificador da notícia inválido.');
-    return chamarApi(`/noticias/${encodeURIComponent(id)}`);
+    return chamarApiAdmin(`/noticias/${encodeURIComponent(id)}`);
 }
 
 export async function criarNoticia(dados) {
     validarNoticia(dados);
-    const noticia = await chamarApi('/noticias', 'POST', dados);
+    const noticia = await chamarApiAdmin('/noticias', 'POST', dados);
     revalidatePath('/admin');
     revalidatePath('/admin/noticias');
     revalidatePath('/noticias');
@@ -88,7 +46,7 @@ export async function criarNoticia(dados) {
 export async function editarNoticia(id, dados) {
     if (!id) throw new Error('Identificador da notícia inválido.');
     validarNoticia(dados);
-    const noticia = await chamarApi(`/noticias/${encodeURIComponent(id)}`, 'PUT', dados);
+    const noticia = await chamarApiAdmin(`/noticias/${encodeURIComponent(id)}`, 'PUT', dados);
     revalidatePath('/admin');
     revalidatePath('/admin/noticias');
     revalidatePath(`/admin/noticias/${id}`);
@@ -100,7 +58,7 @@ export async function editarNoticia(id, dados) {
 
 export async function excluirNoticia(id) {
     if (!id) throw new Error('Identificador da notícia inválido.');
-    await chamarApi(`/noticias/${encodeURIComponent(id)}`, 'DELETE');
+    await chamarApiAdmin(`/noticias/${encodeURIComponent(id)}`, 'DELETE');
     revalidatePath('/admin');
     revalidatePath('/admin/noticias');
     revalidatePath('/noticias');

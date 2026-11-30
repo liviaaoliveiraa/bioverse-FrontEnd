@@ -1,7 +1,7 @@
 'use client';
 
 import { SignOutButton, useUser } from '@clerk/nextjs';
-import { LayoutDashboard, LogOut, Newspaper } from 'lucide-react';
+import { ClipboardList, LayoutDashboard, LogOut, Newspaper } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
@@ -10,6 +10,7 @@ import styles from './admin.module.css';
 const links = [
     { href: '/admin', label: 'Visão geral', Icon: LayoutDashboard },
     { href: '/admin/noticias', label: 'Notícias', Icon: Newspaper },
+    { href: '/admin/simulados', label: 'Simulados', Icon: ClipboardList },
 ];
 
 export default function AdminShell({ children }) {
