@@ -34,7 +34,7 @@
 }
 
 .logoFrame:hover .logo {
-  transform: scale(1.15);
+  transform: scale(1.03);
 }
 
 .logoFrame {
