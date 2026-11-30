@@ -1,6 +1,7 @@
 'use client';
 
 
+import { useUser } from '@clerk/nextjs';
 import { Menu, Search, UserRound } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -15,9 +16,11 @@ export default function Header({ children }) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const searchInputRef = useRef(null);
   const pathname = usePathname();
+  const { isLoaded, isSignedIn } = useUser();
   const isAdminRoute = pathname.startsWith('/admin');
   const isNewsPage = pathname === '/noticias' || pathname.startsWith('/noticias/');
   const isNewsListing = pathname === '/noticias';
+  const profileHref = isLoaded && isSignedIn ? '/perfil' : '/login';
 
 
   const openDrawer = () => setIsDrawerOpen(true);
@@ -90,7 +93,11 @@ export default function Header({ children }) {
               />
             </div>
           </div>
-          <Link href="/login" className={styles.iconBtn} aria-label="Entrar">
+          <Link
+            href={profileHref}
+            className={styles.iconBtn}
+            aria-label={isLoaded && isSignedIn ? 'Meu perfil' : 'Entrar'}
+          >
             <UserRound size={24} aria-hidden="true" />
           </Link>
         </div>

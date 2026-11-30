@@ -10,7 +10,7 @@ export default async function EditarNoticiaPage({ params }) {
     let erro = '';
     try {
         const resposta = await buscarNoticiaAdmin(id);
-        noticia = resposta?.noticia || resposta;
+        noticia = resposta?.noticia ?? resposta?.data ?? resposta;
         if (!noticia || String(noticia.id) !== String(id)) {
             throw new Error('A notícia solicitada não foi encontrada.');
         }
