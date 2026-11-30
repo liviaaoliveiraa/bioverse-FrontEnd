@@ -10,27 +10,23 @@ import styles from './page.module.css';
 
 const acessos = [
     {
-        icone: <BookOpen size={24} aria-hidden="true" />,
+        icone: <BookOpen size={32} aria-hidden="true" />,
         titulo: 'Matérias',
-        descricao: 'Explore conteúdos de Biologia para o ensino médio e vestibulares.',
         link: '/materias',
     },
     {
-        icone: <ClipboardCheck size={24} aria-hidden="true" />,
+        icone: <ClipboardCheck size={32} aria-hidden="true" />,
         titulo: 'Simulado',
-        descricao: 'Teste seus conhecimentos e treine para as provas.',
         link: '/simulado',
     },
     {
-        icone: <Briefcase size={24} aria-hidden="true" />,
+        icone: <Briefcase size={32} aria-hidden="true" />,
         titulo: 'Carreiras',
-        descricao: 'Descubra caminhos profissionais ligados à Biologia.',
         link: '/carreiras',
     },
     {
-        icone: <Info size={24} aria-hidden="true" />,
-        titulo: 'Sobre nós',    
-        descricao: 'Conheça o projeto e a equipe por trás do BioVerse.',
+        icone: <Info size={32} aria-hidden="true" />,
+        titulo: 'Sobre nós',
         link: '/sobre',
     },
 ];
@@ -51,12 +47,23 @@ export default async function Home() {
                 <CenarioSakura />
 
                 <div className={styles.conteudo}>
-                    <Image
-                        src={logoBranca}
-                        alt="BioVerse"
-                        className={styles.logo}
-                        priority
-                    />
+                    <div className={styles.logoFrame}>
+                        <Image
+                            src={logoBranca}
+                            alt="BioVerse"
+                            className={styles.logo}
+                            unoptimized
+                            priority
+                        />
+                        <div className={styles.sparklesLayer} aria-hidden="true">
+                            <span className={`${styles.sparkle} ${styles.s1}`}>✦</span>
+                            <span className={`${styles.sparkle} ${styles.s2}`}>✧</span>
+                            <span className={`${styles.sparkle} ${styles.s3}`}>✦</span>
+                            <span className={`${styles.sparkle} ${styles.s4}`}>✧</span>
+                            <span className={`${styles.sparkle} ${styles.s5}`}>✦</span>
+                            <span className={`${styles.sparkle} ${styles.s6}`}>✧</span>
+                        </div>
+                    </div>
                 </div>
 
                 <aside className={styles.apresentacao} aria-label="Apresentação do BioVerse">
