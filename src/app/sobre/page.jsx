@@ -123,7 +123,6 @@ export default async function SobrePage() {
 
                     <div className={styles.professoresGrade}>
                         <article className={styles.professorCard}>
-                            <span>✦</span>
                             <h3>Marcelo Carboni</h3>
                             <p>
                                 Agradecemos pela orientação, pelos ensinamentos
@@ -133,7 +132,6 @@ export default async function SobrePage() {
                         </article>
 
                         <article className={styles.professorCard}>
-                            <span>✦</span>
                             <h3>Thiago Ferreira</h3>
                             <p>
                                 Agradecemos pelo acompanhamento, incentivo e
@@ -164,11 +162,6 @@ export default async function SobrePage() {
                     </div>
                 </section>
 
-                <footer className={styles.rodape}>
-                    <span>✿</span>
-                    <p>BioVerse — Conhecimento que floresce.</p>
-                    <span>✿</span>
-                </footer>
             </div>
         </main>
     );
