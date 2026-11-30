@@ -11,8 +11,8 @@ import styles from './page.module.css';
 const acessos = [
     {
         icone: <BookOpen size={32} aria-hidden="true" />,
-        titulo: 'Matérias',
-        link: '/materias',
+        titulo: 'Vídeos',
+        link: '/videos',
     },
     {
         icone: <ClipboardCheck size={32} aria-hidden="true" />,
