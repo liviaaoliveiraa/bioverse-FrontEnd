@@ -124,7 +124,7 @@
 
     .acoes {
         flex-direction: column;
-    }
+    };
 
     .botaoPrincipal {
         width: 100%;
