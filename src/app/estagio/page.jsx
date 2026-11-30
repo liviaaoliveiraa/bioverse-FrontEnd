@@ -77,14 +77,24 @@ export default async function EstagiosPage({ searchParams }) {
             </div>
             <div className={styles.conteudo}>
                 <h1 className={styles.titulo}>
-                    <Image
-                        src="/estagios.png"
-                        alt="Estágios"
-                        width={1383}
-                        height={597}
-                        priority
-                        className={styles.logoEstagios}
-                    />
+                    <span className={styles.logoEstagiosFrame}>
+                        <Image
+                            src="/estagios.png"
+                            alt="Estágios"
+                            width={1383}
+                            height={597}
+                            priority
+                            className={styles.logoEstagios}
+                        />
+                        <span className={styles.sparklesEstagios} aria-hidden="true">
+                            <span className={`${styles.sparkleEstagio} ${styles.sparkleEstagioUm}`}>✦</span>
+                            <span className={`${styles.sparkleEstagio} ${styles.sparkleEstagioDois}`}>✧</span>
+                            <span className={`${styles.sparkleEstagio} ${styles.sparkleEstagioTres}`}>✦</span>
+                            <span className={`${styles.sparkleEstagio} ${styles.sparkleEstagioQuatro}`}>✧</span>
+                            <span className={`${styles.sparkleEstagio} ${styles.sparkleEstagioCinco}`}>✦</span>
+                            <span className={`${styles.sparkleEstagio} ${styles.sparkleEstagioSeis}`}>✧</span>
+                        </span>
+                    </span>
                 </h1>
 
                 {erro && (
