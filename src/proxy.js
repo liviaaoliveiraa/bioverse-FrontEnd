@@ -7,34 +7,54 @@ export default clerkMiddleware(async (auth, req) => {
     const isAdminPage = pathname === '/admin' || pathname.startsWith('/admin/');
     const isAdminApi =
         pathname === '/api/admin' || pathname.startsWith('/api/admin/');
+    const isApiRoute =
+        pathname === '/api' ||
+        pathname.startsWith('/api/') ||
+        pathname === '/trpc' ||
+        pathname.startsWith('/trpc/');
+    const isPublicPage = [
+        '/',
+        '/login',
+        '/cadastro',
+        '/acesso-negado',
+    ].includes(pathname);
 
-    if (!isAdminPage && !isAdminApi) return;
+    if (isAdminPage || isAdminApi) {
+        const { userId } = await auth();
 
-    const { userId } = await auth();
+        if (!userId) {
+            if (isAdminApi) {
+                return NextResponse.json(
+                    { error: 'Não autenticado' },
+                    { status: 401 },
+                );
+            }
 
-    if (!userId) {
-        if (isAdminApi) {
-            return NextResponse.json(
-                { error: 'Não autenticado' },
-                { status: 401 },
-            );
+            return NextResponse.redirect(new URL('/cadastro', req.url));
         }
 
-        return NextResponse.redirect(new URL('/cadastro', req.url));
+        const client = await clerkClient();
+        const user = await client.users.getUser(userId);
+
+        if (!(await isSeedAdministrator(user))) {
+            if (isAdminApi) {
+                return NextResponse.json(
+                    { error: 'Acesso não autorizado' },
+                    { status: 403 },
+                );
+            }
+
+            return NextResponse.redirect(new URL('/acesso-negado', req.url));
+        }
+
+        return;
     }
 
-    const client = await clerkClient();
-    const user = await client.users.getUser(userId);
+    if (isApiRoute || isPublicPage) return;
 
-    if (!(await isSeedAdministrator(user))) {
-        if (isAdminApi) {
-            return NextResponse.json(
-                { error: 'Acesso não autorizado' },
-                { status: 403 },
-            );
-        }
-
-        return NextResponse.redirect(new URL('/acesso-negado', req.url));
+    const { userId } = await auth();
+    if (!userId) {
+        return NextResponse.redirect(new URL('/login', req.url));
     }
 });
 

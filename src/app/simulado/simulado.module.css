@@ -24,7 +24,27 @@
 }
 
 .intro {
+  position: relative;
+  overflow: hidden;
   padding: 38px 42px;
+}
+
+.introContent {
+  position: relative;
+  z-index: 1;
+  max-width: calc(100% - 240px);
+}
+
+.introAnimation {
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  z-index: 0;
+  width: 220px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  pointer-events: none;
+  transform: translateY(-50%);
 }
 
 .kicker {
@@ -59,9 +79,12 @@
   border-radius: 8px;
   background: #d987ad;
   color: #fff8e8;
-  font-size: 15px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 10px;
   font-weight: 800;
+  letter-spacing: 0.12em;
   text-decoration: none;
+  text-transform: uppercase;
 }
 
 .primaryButton:hover {
@@ -94,14 +117,16 @@
 .formatItem {
   display: flex;
   min-height: 120px;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
   gap: 12px;
   padding: 16px 13px;
   border: 3px solid #d987ad;
   border-radius: 12px;
   background: rgba(250, 244, 222, 0.96);
   color: #854a66;
-  text-align: left;
+  text-align: center;
   text-decoration: none;
   transition:
     transform 180ms ease,
@@ -127,20 +152,8 @@ a.formatItem:hover {
   color: #b85f89;
 }
 
-.formatText {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.formatText strong {
+.formatTitle {
   font-size: 15px;
-}
-
-.formatText > span {
-  color: #806c79;
-  font-size: 13px;
-  line-height: 1.4;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -175,5 +188,15 @@ a.formatItem:hover {
 
   .formats {
     padding: 22px 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .introContent {
+    max-width: 100%;
+  }
+
+  .introAnimation {
+    display: none;
   }
 }
