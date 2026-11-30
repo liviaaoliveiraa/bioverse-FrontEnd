@@ -48,6 +48,19 @@
   background-color: #557e4f;
 }
 
+.header:has(+ .pageShell [data-page-loading='true']) {
+  display: none;
+}
+
+.pageShell:has([data-page-loading='true']) {
+  min-height: 100vh;
+  background-color: #557e4f;
+}
+
+.pageShell:has([data-page-loading='true']) > footer {
+  display: none;
+}
+
 
 .header::before {
   content: '';
