@@ -118,6 +118,9 @@
 }
 
 .homeButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     padding: 0;
     border: 0;
     background: none;
