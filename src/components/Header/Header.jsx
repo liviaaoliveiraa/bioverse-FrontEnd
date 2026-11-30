@@ -4,7 +4,7 @@ import { useUser } from '@clerk/nextjs';
 import { Menu, Search, UserRound } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import Drawer from '../Drawer/Drawer';
 import styles from './Header.module.css';
 
@@ -97,6 +97,7 @@ export default function Header({ children }) {
 
     const searchInputRef = useRef(null);
     const pathname = usePathname();
+    const router = useRouter();
 
     const { isLoaded, isSignedIn } = useUser();
 
@@ -108,6 +109,14 @@ export default function Header({ children }) {
 
     const openDrawer = () => setIsDrawerOpen(true);
     const closeDrawer = () => setIsDrawerOpen(false);
+
+    const handleNavigation = (event, destination) => {
+        if (destination === '/' || (isLoaded && isSignedIn)) return;
+
+        event.preventDefault();
+        closeDrawer();
+        router.push('/login');
+    };
 
     useEffect(() => {
         if (isSearchOpen) {
@@ -225,6 +234,7 @@ export default function Header({ children }) {
                 <Drawer
                     isOpen={isDrawerOpen}
                     onClose={closeDrawer}
+                    onNavigate={handleNavigation}
                 />
                 {children}
             </div>
