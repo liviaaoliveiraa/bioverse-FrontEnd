@@ -3,16 +3,8 @@
 import { auth } from '@clerk/nextjs/server';
 import axios from 'axios';
 import { revalidatePath } from 'next/cache';
-import { chamarApi as chamarApiBioVerse } from '../../lib/api.js';
+import { API_URL } from '../../lib/api.js';
 import { requireAdmin } from '../../lib/auth.js';
-
-function apiBaseUrl() {
-    const url = process.env.API_URL;
-    if (!url) {
-        throw new Error('A variável API_URL não está configurada.');
-    }
-    return url.replace(/\/+$/, '');
-}
 
 async function chamarApi(caminho, metodo = 'GET', dados) {
     await requireAdmin();
@@ -23,13 +15,21 @@ async function chamarApi(caminho, metodo = 'GET', dados) {
         throw new Error('Não foi possível obter a sessão de autenticação.');
     }
 
+    const apiKey = process.env.API_KEY?.trim();
+    if (!apiKey) {
+        throw new Error(
+            'API_KEY não configurada. Defina essa variável no ambiente do servidor.',
+        );
+    }
+
     try {
         const resposta = await axios({
-            url: `${apiBaseUrl()}${caminho}`,
+            url: `${API_URL}${caminho}`,
             method: metodo,
             data: dados,
             headers: {
                 Authorization: `Bearer ${token}`,
+                'x-api-key': apiKey,
                 'Content-Type': 'application/json',
             },
         });
@@ -52,7 +52,7 @@ function validarNoticia(dados) {
 }
 
 export async function listarNoticiasAdmin() {
-    return chamarApi('/admin/noticias');
+    return chamarApi('/noticias');
 }
 
 export async function buscarNoticiaAdmin(id) {

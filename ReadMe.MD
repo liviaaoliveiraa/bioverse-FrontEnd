@@ -124,8 +124,7 @@ As requisições realizadas pelo servidor incluem a variável `API_KEY` no cabe�
 
 Exemplos de integração implementada:
 
-- `GET /noticias` — lista as notícias públicas.
-- `GET /admin/noticias` — lista as notícias na área administrativa.
+- `GET /noticias` — lista as notícias usadas pelas áreas pública e administrativa.
 - `POST /noticias` — cria uma notícia.
 - `PUT /noticias/:id` — atualiza uma notícia.
 - `DELETE /noticias/:id` — exclui uma notícia.
