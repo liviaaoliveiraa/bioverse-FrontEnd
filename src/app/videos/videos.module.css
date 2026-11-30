@@ -111,6 +111,112 @@
     }
 }
 
+.filtrosVideos {
+    max-width: 280px;
+    margin-bottom: 20px;
+}
+
+.seletorDisciplina {
+    position: relative;
+}
+
+.filtroDisciplina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 5px 12px;
+    border: 2px solid rgba(250, 244, 222, 0.9);
+    border-radius: 14px;
+    background: rgba(101, 116, 77, 0.9);
+    color: #faf4de;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    list-style: none;
+}
+
+.filtroDisciplina::-webkit-details-marker {
+    display: none;
+}
+
+.filtroDisciplina:hover {
+    background: rgba(64, 93, 64, 0.9);
+}
+
+.filtroDisciplina > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.filtroDisciplina > svg {
+    flex: 0 0 auto;
+    transition: transform 180ms ease;
+}
+
+.seletorDisciplina[open] .filtroDisciplina > svg {
+    transform: rotate(180deg);
+}
+
+.opcoesDisciplina {
+    position: absolute;
+    z-index: 3;
+    top: calc(100% + 6px);
+    left: 0;
+    display: grid;
+    width: 100%;
+    max-height: min(320px, 50vh);
+    gap: 4px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 7px;
+    border: 2px solid #65744d;
+    border-radius: 14px;
+    background: #faf4de;
+    box-shadow: 0 6px 16px rgba(30, 55, 45, 0.2);
+    font-family: 'Agrave Pro', sans-serif;
+    list-style: none;
+}
+
+.opcoesDisciplina li {
+    min-width: 0;
+}
+
+.opcaoDisciplina {
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #344b35;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.opcaoDisciplina:hover {
+    background: #ebe5d1;
+}
+
+.opcaoDisciplinaAtiva,
+.opcaoDisciplinaAtiva:hover {
+    background: #65744d;
+    color: #fff8e8;
+}
+
+.filtroDisciplina:focus-visible,
+.opcaoDisciplina:focus-visible {
+    outline: 3px solid #405d40;
+    outline-offset: 2px;
+}
+
 .listaVideos {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
