@@ -110,8 +110,8 @@
   grid-template-columns: clamp(120px, 14vw, 190px) minmax(0, 1fr);
   align-items: end;
   gap: 18px;
-  width: min(900px, calc(100% - 48px));
-  margin: auto auto 24px clamp(16px, 4vw, 64px);
+  width: min(1100px, calc(100% - 48px));
+  margin: auto auto 24px;
 }
 
 .balao {
@@ -144,10 +144,20 @@
   border-color: #7bc171;
 }
 
-.balaoSapo::after {
+.apresentacao .balao,
+.apresentacaoSapo .balaoSapo {
+  width: 100%;
+  text-align: left;
+}
+
+.apresentacaoSapo .balaoSapo::after {
+  top: 50%;
   right: -12px;
   left: auto;
   transform: translateY(-50%) rotate(135deg);
+}
+
+.apresentacaoSapo .balaoSapo::after {
   border-color: #7bc171;
 }
 
@@ -157,7 +167,7 @@
 
 .axolote {
   display: block;
-  width: 100%;
+  width: clamp(100px, 16vw, 180px);
   height: auto;
   image-rendering: pixelated;
   transform: scaleX(-1);
@@ -165,16 +175,16 @@
 
 .apresentacaoSapo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(90px, 11vw, 150px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) clamp(120px, 14vw, 190px);
+  align-items: end;
   gap: 18px;
-  width: min(900px, 100%);
-  margin: clamp(96px, 15vh, 140px) 0 0 auto;
+  width: min(1100px, 100%);
+  margin: clamp(48px, 8vh, 96px) auto 0;
 }
 
 .sapo {
   display: block;
-  width: 100%;
+  width: clamp(100px, 16vw, 150px);
   height: auto;
   image-rendering: pixelated;
 }
@@ -228,10 +238,19 @@
     margin: auto 16px 16px;
   }
 
+  .axolote {
+    width: clamp(100px, 22vw, 130px);
+  }
+
   .apresentacaoSapo {
     grid-template-columns: minmax(0, 1fr) clamp(80px, 19vw, 110px);
     gap: 12px;
-    width: 100%;
+    width: min(700px, 100%);
+    margin: 48px auto 0;
+  }
+
+  .sapo {
+    width: clamp(80px, 19vw, 110px);
   }
 
   .gradeAcessos {
@@ -251,7 +270,7 @@
     height: 14px;
   }
 
-  .balaoSapo::after {
+  .apresentacaoSapo .balaoSapo::after {
     right: -9px;
     left: auto;
   }
