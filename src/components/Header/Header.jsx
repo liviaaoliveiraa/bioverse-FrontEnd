@@ -28,6 +28,14 @@ export default function Header({ children }) {
     const openDrawer = () => setIsDrawerOpen(true);
     const closeDrawer = () => setIsDrawerOpen(false);
 
+    const handleNavigation = (event, destination) => {
+        if (destination === '/' || (isLoaded && isSignedIn)) return;
+
+        event.preventDefault();
+        closeDrawer();
+        router.push('/login');
+    };
+
     useEffect(() => {
         if (isSearchOpen) {
             searchInputRef.current?.focus();
@@ -97,6 +105,11 @@ export default function Header({ children }) {
             : `/noticias?busca=${encodeURIComponent(pesquisa)}`;
 
         setIsSearchOpen(false);
+        if (!isLoaded || !isSignedIn) {
+            router.push('/login');
+            return;
+        }
+
         router.push(destino);
     };
 
@@ -174,6 +187,7 @@ export default function Header({ children }) {
                 <Drawer
                     isOpen={isDrawerOpen}
                     onClose={closeDrawer}
+                    onNavigate={handleNavigation}
                 />
                 {children}
             </div>
