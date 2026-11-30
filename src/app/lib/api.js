@@ -6,7 +6,7 @@ function criarHeadersApi(headers) {
     const apiKey = process.env.API_KEY?.trim();
     if (!apiKey) {
         throw new Error(
-            'API_KEY não configurada. Defina essa variável no ambiente do servidor.',
+            'Erro. API_KEY não configurada. Defina essa variável no ambiente do servidor.',
         );
     }
 
