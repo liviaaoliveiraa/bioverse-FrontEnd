@@ -1,0 +1,35 @@
+.loading {
+    display: flex;
+    min-height: calc(100vh - 88px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #2d4233;
+    font-family: 'Mulish', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(217, 135, 173, 0.25);
+    border-top-color: #d987ad;
+    border-radius: 50%;
+    animation: girar 800ms linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner {
+        animation-duration: 1600ms;
+    }
+}

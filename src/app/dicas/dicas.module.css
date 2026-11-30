@@ -123,10 +123,7 @@
     background: rgba(250, 244, 222, 0.96);
     color: #344b35;
     font-family: 'Mulish', sans-serif;
-    transition:
-        transform 180ms ease,
-        border-color 180ms ease,
-        background-color 180ms ease;
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .imagemDica {
@@ -171,8 +168,6 @@
 .cardDica:hover,
 .cardDica:focus-within {
     transform: translateY(-5px);
-    border-color: #405d40;
-    background-color: #fff8e8;
 }
 
 .cardDica h2 {
