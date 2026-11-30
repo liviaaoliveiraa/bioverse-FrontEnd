@@ -12,14 +12,24 @@ export default async function NoticiasPage() {
             <CenarioSakura preserveAspectRatio="xMidYMin meet" />
             <div className={styles.conteudo}>
                 <h1 className={styles.titulo}>
-                    <Image
-                        src="/noticias.png"
-                        alt="Notícias"
-                        width={1590}
-                        height={672}
-                        priority
-                        className={styles.logoNoticias}
-                    />
+                    <span className={styles.logoNoticiasFrame}>
+                        <Image
+                            src="/noticias.png"
+                            alt="Notícias"
+                            width={1590}
+                            height={672}
+                            priority
+                            className={styles.logoNoticias}
+                        />
+                        <span className={styles.sparklesNoticias} aria-hidden="true">
+                            <span className={`${styles.sparkleNoticia} ${styles.sparkleNoticiaUm}`}>✦</span>
+                            <span className={`${styles.sparkleNoticia} ${styles.sparkleNoticiaDois}`}>✧</span>
+                            <span className={`${styles.sparkleNoticia} ${styles.sparkleNoticiaTres}`}>✦</span>
+                            <span className={`${styles.sparkleNoticia} ${styles.sparkleNoticiaQuatro}`}>✧</span>
+                            <span className={`${styles.sparkleNoticia} ${styles.sparkleNoticiaCinco}`}>✦</span>
+                            <span className={`${styles.sparkleNoticia} ${styles.sparkleNoticiaSeis}`}>✧</span>
+                        </span>
+                    </span>
                 </h1>
                 <section className={styles.lista} aria-label="Todas as notícias">
                     {noticias.map((noticia) => (
