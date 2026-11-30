@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { ChevronDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import CenarioSakura from '../../components/CenarioSakura/CenarioSakura';
 import styles from './carreira.module.css';
@@ -103,22 +104,35 @@ export default function CarreirasClient({ carreiras, erroCarreiras }) {
                     />
                 </section>
 
-                <fieldset className={styles.filtros} aria-label="Filtrar carreiras por área">
-                    {areas.map((area) => (
-                        <button
-                            key={area}
-                            type="button"
-                            className={`${styles.filtro} ${area === areaAtiva ? styles.filtroAtivo : ''}`}
-                            aria-pressed={area === areaAtiva}
-                            onClick={() => {
-                                setCarreiraSelecionada(null);
-                                setAreaAtiva(area);
-                            }}
+                <div className={styles.filtros}>
+                    <details className={styles.seletorArea}>
+                        <summary
+                            className={styles.filtro}
+                            aria-label={`Filtrar por área. Seleção atual: ${areaAtiva}.`}
                         >
-                            {area}
-                        </button>
-                    ))}
-                </fieldset>
+                            <span>{areaAtiva === 'Todas' ? 'Filtrar por área' : areaAtiva}</span>
+                            <ChevronDown size={18} aria-hidden="true" />
+                        </summary>
+                        <ul className={styles.opcoesArea} aria-label="Opções de área">
+                            {areas.map((area) => (
+                                <li key={area}>
+                                    <button
+                                        type="button"
+                                        className={`${styles.opcaoArea} ${area === areaAtiva ? styles.opcaoAreaAtiva : ''}`}
+                                        aria-pressed={area === areaAtiva}
+                                        onClick={(evento) => {
+                                            setCarreiraSelecionada(null);
+                                            setAreaAtiva(area);
+                                            evento.currentTarget.closest('details').open = false;
+                                        }}
+                                    >
+                                        {area}
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    </details>
+                </div>
 
                 <div className={styles.grade}>
                     {erroCarreiras

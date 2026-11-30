@@ -103,51 +103,112 @@
 
 .filtros {
     display: grid;
-    gap: 10px;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-    margin-inline: 0;
+    gap: 7px;
+    max-width: 340px;
     margin-bottom: 18px;
-    min-width: 0;
-    padding: 0;
-    border: 0;
+    color: var(--cor-texto);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.seletorArea {
+    position: relative;
 }
 
 .filtro {
-    align-items: center;
-    background: var(--cor-superficie);
-    border: 2px solid var(--cor-borda);
-    border-radius: 30px;
-    color: var(--cor-texto);
-    cursor: pointer;
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 5px 12px;
+    border: 2px solid rgba(255, 248, 232, 0.9);
+    border-radius: 14px;
+    background: rgba(232, 179, 201, 0.9);
+    color: var(--cor-superficie);
+    cursor: pointer;
     font: inherit;
     font-size: 14px;
-    font-weight: 800;
-    min-height: 3.5rem;
-    padding: 10px 12px;
-    text-align: left;
-    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    font-weight: 700;
+    list-style: none;
+}
+
+.filtro::-webkit-details-marker {
+    display: none;
 }
 
 .filtro:hover {
-    background: var(--cor-superficie-hover);
-    border-color: var(--cor-primaria-escura);
-    transform: translateY(-2px);
+    border-color: var(--cor-superficie-hover);
+    background: rgba(223, 160, 187, 0.9);
+    color: var(--cor-superficie);
 }
 
-.filtroAtivo {
+.filtro > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.filtro > svg {
+    flex: 0 0 auto;
+    transition: transform 180ms ease;
+}
+
+.seletorArea[open] .filtro > svg {
+    transform: rotate(180deg);
+}
+
+.opcoesArea {
+    position: absolute;
+    z-index: 3;
+    top: calc(100% + 6px);
+    left: 0;
+    display: grid;
+    width: 100%;
+    max-height: min(320px, 50vh);
+    gap: 4px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 7px;
+    border: 2px solid var(--cor-borda);
+    border-radius: 14px;
+    background: var(--cor-superficie);
+    box-shadow: 0 6px 16px rgba(30, 55, 45, 0.2);
+    list-style: none;
+}
+
+.opcoesArea li {
+    min-width: 0;
+}
+
+.opcaoArea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--cor-texto);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.opcaoArea:hover {
+    background: var(--cor-primaria-suave);
+}
+
+.opcaoAreaAtiva,
+.opcaoAreaAtiva:hover {
     background: var(--cor-primaria);
-    border-color: var(--cor-borda-botao);
-    color: #fff8e8;
-}
-
-.filtroAtivo:hover {
-    background: var(--cor-primaria-escura);
-    border-color: var(--cor-borda-botao);
     color: #fff8e8;
 }
 
 .filtro:focus-visible,
+.opcaoArea:focus-visible,
 .botaoFechar:focus-visible {
     outline: 3px solid var(--cor-primaria);
     outline-offset: 3px;
@@ -388,13 +449,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cartao,
-    .filtro {
+    .cartao {
         transition: none;
     }
 
-    .cartao:hover,
-    .filtro:hover {
+    .cartao:hover {
         transform: none;
     }
 }
