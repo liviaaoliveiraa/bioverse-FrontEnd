@@ -1,26 +1,39 @@
-import 'server-only';
+export const API_URL = (
+    process.env.API_URL ?? 'https://bioverse-back.onrender.com/api'
+).replace(/\/$/, '');
 
-const API_BASE_URL = (
-    process.env.API_URL || 'https://bioverse-back.onrender.com/api'
-).replace(/\/+$/, '');
+export function extrairLista(dados) {
+    if (Array.isArray(dados)) return dados;
+    if (Array.isArray(dados?.noticias)) return dados.noticias;
+    return [];
+}
 
-export async function chamarApi(caminho, opcoes = {}) {
-    const apiKey = process.env.API_KEY;
-    if (!apiKey) {
-        throw new Error('A variável de ambiente API_KEY não está configurada.');
-    }
+export function extrairNoticia(dados) {
+    return dados?.noticia ?? dados ?? null;
+}
 
-    const headers = new Headers(opcoes.headers);
-    headers.set('x-api-key', apiKey);
+export function formatarData(data) {
+    const valor = new Date(data);
+    if (Number.isNaN(valor.getTime())) return '';
+    return new Intl.DateTimeFormat('pt-BR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        timeZone: 'UTC',
+    }).format(valor);
+}
 
-    const resposta = await fetch(`${API_BASE_URL}${caminho}`, {
-        ...opcoes,
-        headers,
+export async function buscarNoticiasPublicas() {
+    const res = await fetch(`${API_URL}/noticias`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`Falha ao carregar notícias (${res.status})`);
+    return extrairLista(await res.json());
+}
+
+export async function buscarNoticiaPublica(id) {
+    const res = await fetch(`${API_URL}/noticias/${encodeURIComponent(id)}`, {
+        cache: 'no-store',
     });
-
-    if (!resposta.ok) {
-        throw new Error(`Falha na API do BioVerse: HTTP ${resposta.status}`);
-    }
-
-    return resposta.status === 204 ? null : resposta.json();
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`Falha ao carregar a notícia (${res.status})`);
+    return extrairNoticia(await res.json());
 }
