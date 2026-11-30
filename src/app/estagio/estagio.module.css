@@ -1,5 +1,5 @@
 .pagina {
-    --cor-fundo: #e9e4c9;
+    --cor-fundo: transparent;
     --cor-superficie: rgba(250, 244, 222, 0.96);
     --cor-superficie-hover: #fff8e8;
     --cor-texto: #344b35;
@@ -12,6 +12,7 @@
     --cor-erro-texto: #9b1c1c;
     --raio: 14px;
 
+    position: relative;
     background: var(--cor-fundo);
     color: var(--cor-texto);
     font-family: "Agrave Pro", sans-serif;
@@ -23,44 +24,32 @@
     width: 100%;
 }
 
+.fundoCenario {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
 .conteudo {
     margin-inline: auto;
     max-width: 1100px;
+    position: relative;
+    z-index: 1;
     width: 100%;
 }
 
-.cabecalho {
-    background: var(--cor-superficie);
-    border: 3px solid var(--cor-borda);
-    border-radius: var(--raio);
-    margin-bottom: 22px;
-    padding: 32px 36px;
-}
-
-.rotulo {
-    display: inline-block;
-    margin-bottom: 8px;
-    color: var(--cor-primaria);
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
 .titulo {
-    color: var(--cor-texto);
-    font-size: clamp(2rem, 5vw, 2.75rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    margin: 0 0 0.75rem;
+    display: flex;
+    justify-content: center;
+    margin: -24px 0 24px;
 }
 
-.subtitulo {
-    color: var(--cor-texto-suave);
-    font-size: 1.1rem;
-    margin: 0;
-    max-width: 60ch;
+.logoEstagios {
+    display: block;
+    width: min(560px, 80vw);
+    height: auto;
+    object-fit: contain;
 }
 
 /* Filtros */
@@ -238,10 +227,6 @@
 @media (max-width: 640px) {
     .pagina {
         padding: 108px 12px 36px;
-    }
-
-    .cabecalho {
-        padding: 24px 20px;
     }
 
     .grade {

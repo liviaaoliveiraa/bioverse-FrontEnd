@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import {
     ArrowUpRight,
     Building2,
@@ -7,6 +8,7 @@ import {
     Wallet,
 } from 'lucide-react';
 import Link from 'next/link';
+import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
 import { chamarApi } from '../lib/api';
 import styles from './estagio.module.css';
 
@@ -70,16 +72,20 @@ export default async function EstagiosPage({ searchParams }) {
 
     return (
         <main className={styles.pagina}>
+            <div className={styles.fundoCenario}>
+                <CenarioSapo />
+            </div>
             <div className={styles.conteudo}>
-                <header className={styles.cabecalho}>
-                    <span className={styles.rotulo}>Primeiros passos</span>
-                    <h1 className={styles.titulo}>Estágios</h1>
-                    <p className={styles.subtitulo}>
-                        Descubra oportunidades para aprender, experimentar a
-                        rotina profissional e começar sua carreira na área de
-                        Biologia.
-                    </p>
-                </header>
+                <h1 className={styles.titulo}>
+                    <Image
+                        src="/estagios.png"
+                        alt="Estágios"
+                        width={1383}
+                        height={597}
+                        priority
+                        className={styles.logoEstagios}
+                    />
+                </h1>
 
                 {erro && (
                     <p role="alert" className={styles.erro}>
