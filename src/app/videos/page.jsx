@@ -38,14 +38,24 @@ export default async function VideosPage() {
       </div>
       <div className={styles.conteudo}>
         <h1 className={styles.titulo}>
-          <Image
-            src="/videos.png"
-            alt="Vídeos"
-            width={769}
-            height={325}
-            priority
-            className={styles.logoVideos}
-          />
+          <span className={styles.logoVideosFrame}>
+            <Image
+              src="/videos.png"
+              alt="Vídeos"
+              width={769}
+              height={325}
+              priority
+              className={styles.logoVideos}
+            />
+            <span className={styles.sparklesVideos} aria-hidden="true">
+              <span className={`${styles.sparkleVideo} ${styles.sparkleVideoUm}`}>✦</span>
+              <span className={`${styles.sparkleVideo} ${styles.sparkleVideoDois}`}>✧</span>
+              <span className={`${styles.sparkleVideo} ${styles.sparkleVideoTres}`}>✦</span>
+              <span className={`${styles.sparkleVideo} ${styles.sparkleVideoQuatro}`}>✧</span>
+              <span className={`${styles.sparkleVideo} ${styles.sparkleVideoCinco}`}>✦</span>
+              <span className={`${styles.sparkleVideo} ${styles.sparkleVideoSeis}`}>✧</span>
+            </span>
+          </span>
         </h1>
         <section className={styles.listaVideos} aria-label="Vídeos de Biologia">
           {videos.length > 0
