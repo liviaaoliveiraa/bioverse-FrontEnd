@@ -10,69 +10,26 @@ import styles from './page.module.css';
 
 const acessos = [
     {
-        icone: <BookOpen size={24} aria-hidden="true" />,
+        icone: <BookOpen size={32} aria-hidden="true" />,
         titulo: 'Matérias',
-        descricao: 'Explore conteúdos de Biologia para o ensino médio e vestibulares.',
         link: '/materias',
     },
     {
-        icone: <ClipboardCheck size={24} aria-hidden="true" />,
+        icone: <ClipboardCheck size={32} aria-hidden="true" />,
         titulo: 'Simulado',
-        descricao: 'Teste seus conhecimentos e treine para as provas.',
         link: '/simulado',
     },
     {
-        icone: <Briefcase size={24} aria-hidden="true" />,
+        icone: <Briefcase size={32} aria-hidden="true" />,
         titulo: 'Carreiras',
-        descricao: 'Descubra caminhos profissionais ligados à Biologia.',
         link: '/carreiras',
     },
     {
-        icone: <Info size={24} aria-hidden="true" />,
+        icone: <Info size={32} aria-hidden="true" />,
         titulo: 'Sobre nós',
-        descricao: 'Conheça o projeto e a equipe por trás do BioVerse.',
         link: '/sobre',
     },
 ];
-
-const NOTICIAS_API_URL = 'https://bioverse-back.onrender.com/api/noticias';
-
-async function buscarNoticias() {
-    const apiKey = process.env.API_KEY?.trim();
-    if (!apiKey) {
-        throw new Error('API_KEY não configurada. Defina essa variável no ambiente do servidor.');
-    }
-
-    const resposta = await fetch(NOTICIAS_API_URL, {
-        headers: {
-            'x-api-key': apiKey,
-        },
-        next: { revalidate: 300 },
-    });
-
-    if (!resposta.ok) {
-        if (resposta.status === 401) {
-            throw new Error('A API recusou a chave (401). Confira o valor de API_KEY no ambiente do servidor.');
-        }
-        throw new Error(`Falha ao carregar notícias: HTTP ${resposta.status}`);
-    }
-
-    const dados = await resposta.json();
-    if (!dados || !Array.isArray(dados.noticias)) {
-        throw new Error('A resposta da API de notícias está em um formato inválido.');
-    }
-
-    const primeirasNoticias = dados.noticias.slice(0, 4);
-    const noticiasValidas = primeirasNoticias.every((noticia) => (
-        noticia
-        && (typeof noticia.id === 'number' || typeof noticia.id === 'string')
-        && typeof noticia.titulo === 'string'
-        && typeof noticia.resumo === 'string'
-        && typeof noticia.img === 'string'
-        && typeof noticia.data === 'string'
-        && Number.isFinite(Date.parse(noticia.data))
-    ));
-}
 
 export default async function Home() {
     let noticias = [];
@@ -90,12 +47,23 @@ export default async function Home() {
                 <CenarioSakura />
 
                 <div className={styles.conteudo}>
-                    <Image
-                        src={logoBranca}
-                        alt="BioVerse"
-                        className={styles.logo}
-                        priority
-                    />
+                    <div className={styles.logoFrame}>
+                        <Image
+                            src={logoBranca}
+                            alt="BioVerse"
+                            className={styles.logo}
+                            unoptimized
+                            priority
+                        />
+                        <div className={styles.sparklesLayer} aria-hidden="true">
+                            <span className={`${styles.sparkle} ${styles.s1}`}>✦</span>
+                            <span className={`${styles.sparkle} ${styles.s2}`}>✧</span>
+                            <span className={`${styles.sparkle} ${styles.s3}`}>✦</span>
+                            <span className={`${styles.sparkle} ${styles.s4}`}>✧</span>
+                            <span className={`${styles.sparkle} ${styles.s5}`}>✦</span>
+                            <span className={`${styles.sparkle} ${styles.s6}`}>✧</span>
+                        </div>
+                    </div>
                 </div>
 
                 <aside className={styles.apresentacao} aria-label="Apresentação do BioVerse">
