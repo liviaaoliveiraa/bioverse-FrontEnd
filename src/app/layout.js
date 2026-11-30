@@ -16,7 +16,7 @@ export default function RootLayout({ children }) {
                 <ClerkProvider
                     localization={ptBR}
                     signInUrl="/login"
-                    signInFallbackRedirectUrl="/admin"
+                    signInFallbackRedirectUrl="/perfil"
                 >
                     <Header>
                         <div style={{ flex: 1 }}>{children}</div>

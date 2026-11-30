@@ -4,7 +4,7 @@ import { ArrowLeft, LayoutDashboard, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
-import { ACESSO } from '../lib/acesso.js';
+import { isSeedAdministrator } from '../lib/seedAdmin.js';
 import styles from './perfil.module.css';
 
 export default async function PerfilPage() {
@@ -19,7 +19,7 @@ export default async function PerfilPage() {
         || user.emailAddresses[0]?.emailAddress
         || 'E-mail não disponível';
     const inicial = nome[0]?.toLocaleUpperCase('pt-BR') || 'U';
-    const isAdmin = ACESSO.admin.includes(user.publicMetadata?.role);
+    const isAdmin = await isSeedAdministrator(user);
 
     return (
         <main className={styles.page}>
