@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
 import EquipeCards from './EquipeCards';
 import { chamarApi } from '../lib/api.js';
@@ -43,8 +44,16 @@ export default async function SobrePage() {
                 <CenarioSapo />
 
                 <div className={styles.heroConteudo}>
-                    <span className={styles.etiqueta}>NOSSO UNIVERSO</span>
-                    <h1>Conheça o BioVerse</h1>
+                    <h1 className={styles.heroTitulo}>
+                        <Image
+                            src="/sobrenos.png"
+                            alt="Sobre nós"
+                            width={1116}
+                            height={548}
+                            priority
+                            className={styles.heroTituloImagem}
+                        />
+                    </h1>
                     <p>
                         Um espaço onde a curiosidade encontra a ciência
                         e cada descoberta abre caminho para um novo aprendizado.

@@ -536,6 +536,17 @@
     object-fit: cover;
 }
 
+.simuladoThumb {
+    display: grid;
+    width: 45px;
+    height: 38px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 6px;
+    background: #ebe5d1;
+    color: var(--green);
+}
+
 .actions {
     display: flex;
     justify-content: flex-end;
@@ -603,6 +614,122 @@
     background: #fff1ef;
     color: #9c3d36;
     font-size: 13px;
+}
+
+.questoesPanel {
+    margin-top: 24px;
+}
+
+.questaoFormWrap {
+    padding: 20px;
+    border-bottom: 1px solid rgba(101, 116, 77, 0.35);
+}
+
+.questaoFormWrap h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+}
+
+.questaoForm {
+    display: grid;
+    gap: 18px;
+}
+
+.alternativesField {
+    min-width: 0;
+    margin: 0;
+    padding: 15px;
+    border: 1px solid rgba(101, 116, 77, 0.55);
+    border-radius: 9px;
+}
+
+.alternativesField legend {
+    padding: 0 6px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.alternativesList {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.alternativeRow {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) 36px;
+    align-items: end;
+    gap: 10px;
+}
+
+.correctOption {
+    display: flex;
+    min-height: 40px;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.correctOption input {
+    accent-color: var(--green);
+}
+
+.alternativeText {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.questaoList {
+    display: grid;
+}
+
+.questaoCard {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 20px;
+    border-bottom: 1px solid rgba(101, 116, 77, 0.35);
+}
+
+.questaoCard:last-child {
+    border-bottom: 0;
+}
+
+.questaoSummary {
+    min-width: 0;
+}
+
+.questaoSummary h3 {
+    margin: 5px 0 10px;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.questaoSummary ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.correctAnswer {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: 9px;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
 }
 
 @media (max-width: 1000px) {
@@ -678,6 +805,15 @@
 
     .formWide {
         grid-column: auto;
+    }
+
+    .questaoCard {
+        flex-direction: column;
+    }
+
+    .alternativeRow {
+        grid-template-columns: 94px minmax(0, 1fr) 36px;
+        gap: 7px;
     }
 }
 
