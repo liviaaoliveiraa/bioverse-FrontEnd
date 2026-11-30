@@ -77,14 +77,24 @@ export default function CarreirasClient({ carreiras, erroCarreiras }) {
             </div>
             <div className={styles.conteudo}>
                 <h1 className={styles.titulo}>
-                    <Image
-                        src="/carreiras.png"
-                        alt="Carreiras em Biologia"
-                        width={1379}
-                        height={613}
-                        priority
-                        className={styles.logoCarreiras}
-                    />
+                    <span className={styles.logoCarreirasFrame}>
+                        <Image
+                            src="/carreiras.png"
+                            alt="Carreiras em Biologia"
+                            width={1379}
+                            height={613}
+                            priority
+                            className={styles.logoCarreiras}
+                        />
+                        <span className={styles.sparklesCarreiras} aria-hidden="true">
+                            <span className={`${styles.sparkleCarreira} ${styles.sparkleCarreiraUm}`}>✦</span>
+                            <span className={`${styles.sparkleCarreira} ${styles.sparkleCarreiraDois}`}>✧</span>
+                            <span className={`${styles.sparkleCarreira} ${styles.sparkleCarreiraTres}`}>✦</span>
+                            <span className={`${styles.sparkleCarreira} ${styles.sparkleCarreiraQuatro}`}>✧</span>
+                            <span className={`${styles.sparkleCarreira} ${styles.sparkleCarreiraCinco}`}>✦</span>
+                            <span className={`${styles.sparkleCarreira} ${styles.sparkleCarreiraSeis}`}>✧</span>
+                        </span>
+                    </span>
                 </h1>
 
                 <section className={styles.dicaAxolote} aria-label="Como explorar as carreiras">
