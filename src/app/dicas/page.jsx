@@ -49,7 +49,9 @@ export default async function DicasPage() {
 
   return (
     <main className={styles.pagina}>
-      <CenarioSapo />
+      <div className={styles.fundoCenario}>
+        <CenarioSapo />
+      </div>
       <div className={styles.conteudo}>
         <h1 className={styles.titulo}>
           <Image
