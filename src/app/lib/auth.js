@@ -4,7 +4,7 @@ import { ACESSO } from './acesso.js';
 
 export async function requireAdmin() {
     const { userId } = await auth();
-    if (!userId) redirect('/admin/login');
+    if (!userId) redirect('/cadastro');
 
     const client = await clerkClient();
     const user = await client.users.getUser(userId);

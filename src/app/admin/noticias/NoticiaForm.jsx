@@ -10,12 +10,12 @@ import styles from '../admin.module.css';
 const valoresIniciais = {
     titulo: '',
     resumo: '',
-    conteudo: '',
+    conteudo_completo: '',
     img: '',
     categoria: '',
-    autor: '',
+    fonte: '',
     data: new Date().toISOString().slice(0, 10),
-    publicado: false,
+    publicada: false,
 };
 
 function textoData(valor) {
@@ -23,13 +23,14 @@ function textoData(valor) {
     return new Date(valor).toISOString().slice(0, 10);
 }
 
-export default function NoticiaForm({ noticia, id }) {
+export default function NoticiaForm({ noticia, id, categorias = [] }) {
     const router = useRouter();
     const [valores, setValores] = useState({
         ...valoresIniciais,
         ...noticia,
+        conteudo_completo: noticia?.conteudo_completo ?? noticia?.conteudo ?? '',
         data: noticia ? textoData(noticia.data) : valoresIniciais.data,
-        publicado: Boolean(noticia?.publicado ?? noticia?.publicada),
+        publicada: Boolean(noticia?.publicada ?? noticia?.publicado),
     });
     const [erro, setErro] = useState('');
     const [salvando, iniciarTransicao] = useTransition();
@@ -50,11 +51,16 @@ export default function NoticiaForm({ noticia, id }) {
 
         iniciarTransicao(async () => {
             try {
+                const dadosNoticia = { ...valores };
+                delete dadosNoticia.autor;
+                delete dadosNoticia.conteudo;
+                delete dadosNoticia.publicado;
+
                 if (id) {
-                    await editarNoticia(id, valores);
+                    await editarNoticia(id, dadosNoticia);
                     toast.success('Notícia atualizada com sucesso.');
                 } else {
-                    await criarNoticia(valores);
+                    await criarNoticia(dadosNoticia);
                     toast.success('Notícia cadastrada com sucesso.');
                 }
                 router.push('/admin/noticias');
@@ -81,7 +87,7 @@ export default function NoticiaForm({ noticia, id }) {
                 </label>
                 <label className={`${styles.formField} ${styles.formWide}`}>
                     Conteúdo completo
-                    <textarea className={styles.formTextarea} name="conteudo" value={valores.conteudo || ''} onChange={atualizar} rows={8} />
+                    <textarea className={styles.formTextarea} name="conteudo_completo" value={valores.conteudo_completo || ''} onChange={atualizar} rows={8} />
                 </label>
                 <label className={`${styles.formField} ${styles.formWide}`}>
                     URL da imagem
@@ -89,11 +95,19 @@ export default function NoticiaForm({ noticia, id }) {
                 </label>
                 <label className={styles.formField}>
                     Categoria
-                    <input className={styles.formInput} name="categoria" value={valores.categoria || ''} onChange={atualizar} />
+                    <select className={styles.formInput} name="categoria" value={valores.categoria || ''} onChange={atualizar}>
+                        <option value="">Selecione uma categoria</option>
+                        {valores.categoria && !categorias.includes(valores.categoria) && (
+                            <option value={valores.categoria}>{valores.categoria}</option>
+                        )}
+                        {categorias.map((categoria) => (
+                            <option key={categoria} value={categoria}>{categoria}</option>
+                        ))}
+                    </select>
                 </label>
                 <label className={styles.formField}>
-                    Autor
-                    <input className={styles.formInput} name="autor" value={valores.autor || ''} onChange={atualizar} />
+                    Fonte
+                    <input className={styles.formInput} type="url" name="fonte" value={valores.fonte || ''} onChange={atualizar} placeholder="https://..." />
                 </label>
                 <label className={styles.formField}>
                     Data de publicação *
@@ -102,7 +116,7 @@ export default function NoticiaForm({ noticia, id }) {
                 <label className={styles.formField}>
                     Status
                     <span>
-                        <input type="checkbox" name="publicado" checked={Boolean(valores.publicado)} onChange={atualizar} /> Publicar notícia
+                        <input type="checkbox" name="publicada" checked={Boolean(valores.publicada)} onChange={atualizar} /> Publicar notícia
                     </span>
                 </label>
             </div>

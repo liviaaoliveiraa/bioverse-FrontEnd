@@ -8,7 +8,7 @@ export default clerkMiddleware(async (auth, req) => {
     const isAdminApi =
         pathname === '/api/admin' || pathname.startsWith('/api/admin/');
 
-    if ((!isAdminPage && !isAdminApi) || pathname === '/admin/login') return;
+    if (!isAdminPage && !isAdminApi) return;
 
     const { userId } = await auth();
 
@@ -20,7 +20,7 @@ export default clerkMiddleware(async (auth, req) => {
             );
         }
 
-        return NextResponse.redirect(new URL('/admin/login', req.url));
+        return NextResponse.redirect(new URL('/cadastro', req.url));
     }
 
     const client = await clerkClient();

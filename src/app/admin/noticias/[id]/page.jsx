@@ -1,5 +1,5 @@
 import { requireAdmin } from '../../../lib/auth.js';
-import { buscarNoticiaAdmin } from '../actions.js';
+import { buscarNoticiaAdmin, listarCategoriasNoticiasAdmin } from '../actions.js';
 import NoticiaForm from '../NoticiaForm.jsx';
 import styles from '../../admin.module.css';
 
@@ -8,6 +8,8 @@ export default async function EditarNoticiaPage({ params }) {
     const { id } = await params;
     let noticia;
     let erro = '';
+    let categorias = [];
+    let erroCategorias = '';
     try {
         const resposta = await buscarNoticiaAdmin(id);
         noticia = resposta?.noticia ?? resposta?.data ?? resposta;
@@ -16,6 +18,13 @@ export default async function EditarNoticiaPage({ params }) {
         }
     } catch (falha) {
         erro = falha instanceof Error ? falha.message : 'Não foi possível carregar a notícia.';
+    }
+    try {
+        categorias = await listarCategoriasNoticiasAdmin();
+    } catch (falha) {
+        erroCategorias = falha instanceof Error
+            ? falha.message
+            : 'Não foi possível carregar as categorias.';
     }
 
     return <>
@@ -27,6 +36,9 @@ export default async function EditarNoticiaPage({ params }) {
         </div>
         {erro
             ? <div className={styles.errorState} role="alert">{erro}</div>
-            : <NoticiaForm noticia={noticia} id={id} />}
+            : <>
+                {erroCategorias && <div className={styles.errorState} role="alert">Não foi possível carregar as categorias. {erroCategorias}</div>}
+                <NoticiaForm noticia={noticia} id={id} categorias={categorias} />
+            </>}
     </>;
 }

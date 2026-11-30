@@ -96,13 +96,13 @@ A navegação pública pode ser acessada pelo menu superior:
 
 ## Login administrativo
 
-Acesse o login administrativo em:
+Acesse o login pelo endereço oficial:
 
 ```text
-/admin/login
+/login
 ```
 
-A entrada utiliza o Clerk. Apenas usuários com `admin` em `publicMetadata.role` são autorizados a entrar nas áreas administrativas.
+A autenticação utiliza o Clerk. O cadastro oficial está disponível em `/cadastro`. Ao acessar uma área administrativa sem estar autenticado, a pessoa é encaminhada para essa página. Apenas usuários com `admin` em `publicMetadata.role` podem acessar o painel.
 
 ## Painel administrativo
 
@@ -112,9 +112,9 @@ Após autenticação autorizada, acesse:
 /admin
 ```
 
-No painel, a opção **Gerenciar notícias** abre a área em `/admin/noticias`. Essa área permite navegar ao formulário de cadastro em `/admin/noticias/nova`.
+No painel, a opção **Gerenciar notícias** abre a área em `/admin/noticias`. As categorias exibidas nos filtros e no formulário são carregadas das notícias retornadas pelo Back-end. O formulário de cadastro fica em `/admin/noticias/nova`.
 
-A conta pode ser encerrada pelo botão **Sair**, presente no layout administrativo. Usuários não autenticados são enviados ao login; usuários autenticados sem perfil administrativo são enviados para `/acesso-negado`.
+A conta pode ser encerrada pelo botão **Sair**, presente no layout administrativo. Usuários autenticados sem perfil administrativo são enviados para `/acesso-negado`.
 
 ## Integração com a API do Back-end
 
