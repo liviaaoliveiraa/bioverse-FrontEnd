@@ -4,9 +4,90 @@ import { useUser } from '@clerk/nextjs';
 import { Menu, Search, UserRound } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import Drawer from '../Drawer/Drawer';
 import styles from './Header.module.css';
+
+function normalizarTexto(texto) {
+    return texto
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLocaleLowerCase('pt-BR');
+}
+
+function encontrarTextoNaPagina(pesquisa) {
+    const termo = normalizarTexto(pesquisa);
+    const raiz = document.body;
+    const selecaoAtual = window.getSelection();
+    selecaoAtual?.removeAllRanges();
+    window.CSS?.highlights?.delete('page-search-result');
+
+    const arvore = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+        acceptNode(no) {
+            const elemento = no.parentElement;
+            if (
+                !no.nodeValue?.trim()
+                || elemento?.closest('header, script, style, noscript, [aria-hidden="true"], [role="status"]')
+                || !elemento?.getClientRects().length
+            ) {
+                return NodeFilter.FILTER_REJECT;
+            }
+
+            return NodeFilter.FILTER_ACCEPT;
+        },
+    });
+
+    let no = arvore.nextNode();
+    while (no) {
+        const textoOriginal = no.nodeValue;
+        let textoNormalizado = '';
+        const intervalos = [];
+        let deslocamento = 0;
+
+        for (const caractere of textoOriginal) {
+            const trechoNormalizado = normalizarTexto(caractere);
+            textoNormalizado += trechoNormalizado;
+            for (let indice = 0; indice < trechoNormalizado.length; indice += 1) {
+                intervalos.push({
+                    inicio: deslocamento,
+                    fim: deslocamento + caractere.length,
+                });
+            }
+            deslocamento += caractere.length;
+        }
+
+        const indice = textoNormalizado.indexOf(termo);
+        if (indice >= 0) {
+            const inicio = intervalos[indice]?.inicio;
+            const fim = intervalos[indice + termo.length - 1]?.fim;
+            if (inicio !== undefined && fim !== undefined) {
+                const intervalo = document.createRange();
+                intervalo.setStart(no, inicio);
+                intervalo.setEnd(no, fim);
+
+                if (window.CSS?.highlights && typeof window.Highlight === 'function') {
+                    window.CSS.highlights.set('page-search-result', new window.Highlight(intervalo));
+                } else {
+                    const selecao = window.getSelection();
+                    if (!selecao) return false;
+                    selecao.addRange(intervalo);
+                }
+
+                const destino = no.parentElement.closest('h1, h2, h3, h4, h5, h6, p, li, article, section, div')
+                    || no.parentElement;
+                destino?.scrollIntoView({
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                    block: 'center',
+                });
+                return true;
+            }
+        }
+
+        no = arvore.nextNode();
+    }
+
+    return false;
+}
 
 export default function Header({ children }) {
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -16,7 +97,6 @@ export default function Header({ children }) {
 
     const searchInputRef = useRef(null);
     const pathname = usePathname();
-    const router = useRouter();
 
     const { isLoaded, isSignedIn } = useUser();
 
@@ -24,6 +104,7 @@ export default function Header({ children }) {
     const isNewsPage = pathname === '/noticias' || pathname.startsWith('/noticias/');
     const isNewsListing = pathname === '/noticias';
     const profileHref = isLoaded && isSignedIn ? '/perfil' : '/login';
+    const [searchMessage, setSearchMessage] = useState('');
 
     const openDrawer = () => setIsDrawerOpen(true);
     const closeDrawer = () => setIsDrawerOpen(false);
@@ -46,58 +127,19 @@ export default function Header({ children }) {
     }, []);
 
     const handleSearch = (event) => {
-        event.preventDefault();
+        event?.preventDefault();
 
         const pesquisa = searchQuery.trim();
 
         if (!pesquisa) return;
 
-        const termo = pesquisa
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .toLowerCase();
+        if (encontrarTextoNaPagina(pesquisa)) {
+            setSearchMessage('');
+            setIsSearchOpen(false);
+            return;
+        }
 
-        const paginas = [
-            {
-                palavras: ['noticia', 'noticias', 'ciencia', 'descobertas', 'pesquisa cientifica'],
-                rota: '/noticias',
-            },
-            {
-                palavras: ['carreira', 'carreiras', 'profissao', 'profissoes', 'trabalho'],
-                rota: '/carreiras',
-            },
-            {
-                palavras: ['dica', 'dicas', 'estudo', 'estudos', 'aprendizado'],
-                rota: '/dicas',
-            },
-            {
-                palavras: ['estagio', 'estagios', 'oportunidade', 'oportunidades'],
-                rota: '/estagios',
-            },
-            {
-                palavras: ['simulado', 'simulados', 'questao', 'questoes', 'prova'],
-                rota: '/simulado',
-            },
-            {
-                palavras: ['video', 'videos', 'videoaula', 'videoaulas'],
-                rota: '/videos',
-            },
-            {
-                palavras: ['sobre', 'equipe', 'projeto', 'bioverse', 'quem somos'],
-                rota: '/sobre',
-            },
-        ];
-
-        const paginaEncontrada = paginas.find((pagina) =>
-            pagina.palavras.some((palavra) => termo.includes(palavra))
-        );
-
-        const destino = paginaEncontrada
-            ? paginaEncontrada.rota
-            : `/noticias?busca=${encodeURIComponent(pesquisa)}`;
-
-        setIsSearchOpen(false);
-        router.push(destino);
+        setSearchMessage(`Nenhum resultado para “${pesquisa}” nesta página.`);
     };
 
     return (
@@ -124,7 +166,7 @@ export default function Header({ children }) {
                                     type="button"
                                     onClick={() => {
                                         if (isSearchOpen && searchQuery.trim()) {
-                                            handleSearch({ preventDefault: () => {} });
+                                            handleSearch();
                                         } else {
                                             setIsSearchOpen((prev) => !prev);
                                         }
@@ -148,13 +190,22 @@ export default function Header({ children }) {
                                         aria-hidden={!isSearchOpen}
                                         tabIndex={isSearchOpen ? 0 : -1}
                                         value={searchQuery}
-                                        onChange={(event) => setSearchQuery(event.target.value)}
+                                        onChange={(event) => {
+                                            setSearchQuery(event.target.value);
+                                            setSearchMessage('');
+                                        }}
                                         onKeyDown={(event) => {
                                             if (event.key === 'Escape') {
                                                 setIsSearchOpen(false);
+                                                setSearchMessage('');
                                             }
                                         }}
                                     />
+                                    {searchMessage && (
+                                        <span className={styles.searchStatus} role="status">
+                                            {searchMessage}
+                                        </span>
+                                    )}
                                 </form>
                             </div>
                         </div>

@@ -16,3 +16,8 @@ body {
     padding: 0;
 }
 
+::highlight(page-search-result) {
+    background-color: #f2a0c0;
+    color: #1b2b1b;
+}
+
