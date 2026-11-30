@@ -1,7 +1,7 @@
 'use client';
 
 import { SignOutButton, useUser } from '@clerk/nextjs';
-import { ClipboardList, LayoutDashboard, LogOut, Newspaper } from 'lucide-react';
+import { ClipboardList, Home, LayoutDashboard, LogOut, Newspaper } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
@@ -71,8 +71,11 @@ export default function AdminShell({ children }) {
                         <p>Painel administrativo</p>
                     </div>
                     <div className={styles.headerUser}>
-                        <span className={styles.statusDot} />
-                        {user?.firstName || 'Administrador'}
+                        <Link className={styles.homeLink} href="/" aria-label="Ir para o início do site" title="Ir para o início">
+                            <Home size={18} aria-hidden="true" />
+                        </Link>
+                        <span className={styles.statusDot} aria-hidden="true" />
+                        <span>{user?.firstName || 'Administrador'}</span>
                     </div>
                 </header>
                 <main className={styles.content}>{children}</main>
