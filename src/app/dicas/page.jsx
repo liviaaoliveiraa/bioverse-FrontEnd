@@ -1,9 +1,52 @@
 import Image from 'next/image';
 import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
+import { chamarApi } from '../lib/api.js';
 import DicasCards from './DicasCards';
 import styles from './dicas.module.css';
 
-export default function DicasPage() {
+export const dynamic = 'force-dynamic';
+
+async function buscarDicas() {
+  const dados = await chamarApi('/dicas', { cache: 'no-store' });
+
+  if (!Array.isArray(dados)) {
+    throw new Error('A API retornou a lista de dicas em um formato inválido.');
+  }
+
+  const dicaInvalida = dados.some((dica) => (
+    !dica
+    || !Number.isFinite(dica.id)
+    || typeof dica.titulo !== 'string'
+    || typeof dica.descricao !== 'string'
+    || typeof dica.conteudo !== 'string'
+    || typeof dica.categoria !== 'string'
+    || typeof dica.img !== 'string'
+    || !dica.img.startsWith('https://')
+    || typeof dica.destaque !== 'boolean'
+    || !(dica.urlFonte === null || (
+      typeof dica.urlFonte === 'string'
+      && dica.urlFonte.startsWith('https://')
+    ))
+  ));
+
+  if (dicaInvalida) {
+    throw new Error('A API retornou uma dica com dados inválidos.');
+  }
+
+  return dados;
+}
+
+export default async function DicasPage() {
+  let dicas = [];
+  let erroDicas = false;
+
+  try {
+    dicas = await buscarDicas();
+  } catch (erro) {
+    console.error('Não foi possível carregar as dicas do BioVerse:', erro);
+    erroDicas = true;
+  }
+
   return (
     <main className={styles.pagina}>
       <CenarioSapo />
@@ -18,7 +61,7 @@ export default function DicasPage() {
             className={styles.logoDicas}
           />
         </h1>
-        <DicasCards />
+        <DicasCards dicas={dicas} erroDicas={erroDicas} />
       </div>
     </main>
   );

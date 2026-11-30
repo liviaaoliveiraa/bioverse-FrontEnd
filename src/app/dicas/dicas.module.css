@@ -53,6 +53,45 @@
         background-color 180ms ease;
 }
 
+.imagemDica {
+    display: block;
+    width: 100%;
+    height: 150px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.etiquetasDica {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.categoriaDica,
+.destaqueDica {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid #65744d;
+    border-radius: 999px;
+    color: #344b35;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.destaqueDica {
+    border-color: #d987ad;
+    color: #854a66;
+}
+
+.estadoDicas {
+    grid-column: 1 / -1;
+    color: #344b35;
+    text-align: center;
+}
+
 .cardDica:hover,
 .cardDica:focus-within {
     transform: translateY(-5px);
@@ -149,10 +188,20 @@
 
 .popout p {
     margin: 0 0 16px;
+    white-space: pre-line;
 }
 
 .popout p:last-child {
     margin-bottom: 0;
+}
+
+.linkFonte {
+    display: inline-block;
+    margin-top: 8px;
+    color: #405d40;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    text-underline-offset: 3px;
 }
 
 .botaoFechar {

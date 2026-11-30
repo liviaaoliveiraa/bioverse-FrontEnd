@@ -1,89 +1,41 @@
 import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
 import EquipeCards from './EquipeCards';
+import { chamarApi } from '../lib/api.js';
 import styles from './sobre.module.css';
 
-const equipePadrao = [
-    {
-        nome: 'Daniel Casalli',
-        funcao: 'Desenvolvedor',
-        bio: 'Estudante de Desenvolvimento de Sistemas, participa da construção e implementação das funcionalidades do BioVerse.',
-        foto: 'https://avatars.githubusercontent.com/u/197295431?v=4',
-        ordem: 1,
-    },
-    {
-        nome: 'Bianca Teodoro',
-        funcao: 'Desenvolvedora',
-        bio: 'Atua no desenvolvimento da plataforma, colaborando na implementação de funcionalidades e na construção das soluções do BioVerse.',
-        foto: 'https://avatars.githubusercontent.com/u/201223146?s=130&v=4',
-        ordem: 2,
-    },
-    {
-        nome: 'Gustavo Victor',
-        funcao: 'Desenvolvedor',
-        bio: 'Atua no desenvolvimento do sistema, colaborando na implementação de recursos e soluções para o BioVerse.',
-        foto: 'https://avatars.githubusercontent.com/u/196837781?s=130&v=4',
-        ordem: 3,
-    },
-    {
-        nome: 'Yasmin Crisostomo',
-        funcao: 'Desenvolvedora',
-        bio: 'Contribui para a criação e evolução da plataforma, participando do desenvolvimento das funcionalidades do projeto.',
-        foto: 'https://lh3.googleusercontent.com/a-/ALV-UjX1az4Ii6JAhwQqJ_XLtcMt_6sE7c7BsCYS95Qx0zDMnlY5qb1t=s240-p-k-rw-no',
-        ordem: 4,
-    },
-    {
-        nome: 'Beatriz Miotto',
-        funcao: 'Desenvolvedora',
-        bio: 'Atua no desenvolvimento do front-end e back-end, trabalhando na construção das interfaces, funcionalidades e integração do sistema.',
-        foto: 'https://avatars.githubusercontent.com/u/197295679?v=4',
-        ordem: 5,
-    },
-    {
-        nome: 'Livia Oliveira',
-        funcao: 'Product Owner (PO)',
-        bio: 'Responsável por alinhar as necessidades do projeto, organizar as demandas e acompanhar o desenvolvimento das entregas.',
-        foto: 'https://avatars.githubusercontent.com/u/202319744?v=4',
-        ordem: 6,
-    },
-    {
-        nome: 'Murilo Milan',
-        funcao: 'Desenvolvedor',
-        bio: 'Participa da implementação das funcionalidades do BioVerse, contribuindo para o desenvolvimento e aprimoramento da plataforma.',
-        foto: 'https://avatars.githubusercontent.com/u/197281503?v=4',
-        ordem: 7,
-    },
-];
+export const dynamic = 'force-dynamic';
 
 async function buscarEquipe() {
-    try {
-        const resposta = await fetch(
-            `${process.env.BACKEND_URL || 'http://localhost:3000'}/api/membros-equipe`,
-            {
-                headers: {
-                    'x-api-key': process.env.API_KEY || '',
-                },
-                cache: 'no-store',
-            }
-        );
+    const dados = await chamarApi('/membros-equipe', { cache: 'no-store' });
 
-        if (!resposta.ok) return equipePadrao;
-
-        const dados = await resposta.json();
-
-        if (!Array.isArray(dados) || dados.length === 0) {
-            return equipePadrao;
-        }
-
-        return dados
-            .filter((membro) => membro.ativo !== false)
-            .sort((a, b) => a.ordem - b.ordem);
-    } catch {
-        return equipePadrao;
+    if (!Array.isArray(dados)) {
+        throw new Error('A API retornou a equipe em um formato inválido.');
     }
+
+    const equipe = dados.filter((membro) => membro?.ativo !== false);
+    if (equipe.some((membro) => (
+        !membro
+        || typeof membro.nome !== 'string'
+        || typeof membro.funcao !== 'string'
+        || typeof membro.bio !== 'string'
+        || !Number.isFinite(membro.ordem)
+    ))) {
+        throw new Error('A API retornou um membro da equipe com dados inválidos.');
+    }
+
+    return equipe.sort((a, b) => a.ordem - b.ordem);
 }
 
 export default async function SobrePage() {
-    const equipe = await buscarEquipe();
+    let equipe = [];
+    let erroEquipe = false;
+
+    try {
+        equipe = await buscarEquipe();
+    } catch (erro) {
+        console.error('Não foi possível carregar os membros da equipe do BioVerse:', erro);
+        erroEquipe = true;
+    }
 
     return (
         <main className={styles.pagina}>
@@ -143,7 +95,11 @@ export default async function SobrePage() {
                         </p>
                     </div>
 
-                    <EquipeCards equipe={equipe} />
+                    {erroEquipe
+                        ? <p className={styles.estadoEquipe} role="alert">Não foi possível carregar as informações da equipe. Tente novamente mais tarde.</p>
+                        : equipe.length > 0
+                            ? <EquipeCards equipe={equipe} />
+                            : <p className={styles.estadoEquipe} role="status">Nenhum membro da equipe está disponível no momento.</p>}
                 </section>
 
                 <section className={styles.professores}>
