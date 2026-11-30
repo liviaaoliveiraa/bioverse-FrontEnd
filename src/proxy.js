@@ -1,6 +1,6 @@
 import { clerkClient, clerkMiddleware } from '@clerk/nextjs/server';
 import { NextResponse } from 'next/server';
-import { ACESSO } from './app/lib/acesso.js';
+import { isSeedAdministrator } from './app/lib/seedAdmin.js';
 
 export default clerkMiddleware(async (auth, req) => {
     const pathname = req.nextUrl.pathname;
@@ -26,7 +26,7 @@ export default clerkMiddleware(async (auth, req) => {
     const client = await clerkClient();
     const user = await client.users.getUser(userId);
 
-    if (!ACESSO.admin.includes(user.publicMetadata?.role)) {
+    if (!(await isSeedAdministrator(user))) {
         if (isAdminApi) {
             return NextResponse.json(
                 { error: 'Acesso não autorizado' },

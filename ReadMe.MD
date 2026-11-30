@@ -56,7 +56,7 @@ Observações:
 - `API_URL` deve apontar para a base da API, por exemplo `/api`. O projeto já possui como padrão `https://bioverse-back.onrender.com/api`.
 - `API_KEY` é enviada pelo servidor no cabeçalho `x-api-key`.
 - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` e `CLERK_SECRET_KEY` devem ser obtidas no painel do Clerk.
-- Para disponibilizar o painel administrativo, o usuário autenticado precisa possuir `role: admin` em `publicMetadata` no Clerk.
+- Para disponibilizar o painel administrativo, o e-mail primário verificado do usuário no Clerk precisa corresponder ao e-mail de um administrador ativo cadastrado no seed do Back-end. O painel não usa senhas do seed diretamente; cada administrador precisa acessar com uma conta Clerk criada para o mesmo e-mail.
 
 ## Executando o front-end
 
@@ -102,7 +102,7 @@ Acesse o login pelo endereço oficial:
 /login
 ```
 
-A autenticação utiliza o Clerk. O cadastro oficial está disponível em `/cadastro`. Ao acessar uma área administrativa sem estar autenticado, a pessoa é encaminhada para essa página. Apenas usuários com `admin` em `publicMetadata.role` podem acessar o painel.
+A autenticação utiliza o Clerk. O cadastro oficial está disponível em `/cadastro`. Ao acessar uma área administrativa sem estar autenticado, a pessoa é encaminhada para essa página. O acesso é concedido somente quando o e-mail primário verificado da conta Clerk corresponde a um administrador ativo do Back-end.
 
 ## Painel administrativo
 
