@@ -52,14 +52,24 @@ export default async function DicasPage() {
       <CenarioSapo />
       <div className={styles.conteudo}>
         <h1 className={styles.titulo}>
-          <Image
-            src="/dicas.png"
-            alt="Dicas"
-            width={764}
-            height={327}
-            priority
-            className={styles.logoDicas}
-          />
+          <span className={styles.logoDicasFrame}>
+            <Image
+              src="/dicas.png"
+              alt="Dicas"
+              width={764}
+              height={327}
+              priority
+              className={styles.logoDicas}
+            />
+            <span className={styles.sparklesDicas} aria-hidden="true">
+              <span className={`${styles.sparkleDicas} ${styles.sparkleDicasUm}`}>✦</span>
+              <span className={`${styles.sparkleDicas} ${styles.sparkleDicasDois}`}>✧</span>
+              <span className={`${styles.sparkleDicas} ${styles.sparkleDicasTres}`}>✦</span>
+              <span className={`${styles.sparkleDicas} ${styles.sparkleDicasQuatro}`}>✧</span>
+              <span className={`${styles.sparkleDicas} ${styles.sparkleDicasCinco}`}>✦</span>
+              <span className={`${styles.sparkleDicas} ${styles.sparkleDicasSeis}`}>✧</span>
+            </span>
+          </span>
         </h1>
         <DicasCards dicas={dicas} erroDicas={erroDicas} />
       </div>
