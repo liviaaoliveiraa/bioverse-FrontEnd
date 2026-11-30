@@ -1,61 +1,30 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './dicas.module.css';
 
-const DICAS = [
-    {
-        titulo: 'Estude tentando lembrar, não só relendo',
-        resumo: 'Feche o material e tente explicar o assunto com suas próprias palavras.',
-        conteudo: [
-            'Depois de estudar um tema, feche o livro ou as anotações e escreva tudo o que conseguir lembrar. Esse esforço de recuperar a informação ajuda a perceber o que você já entendeu e o que ainda precisa revisar.',
-            'Em seguida, confira o material e complete o que faltou. Você também pode explicar o conteúdo em voz alta, como se estivesse ensinando alguém.',
-        ],
-    },
-    {
-        titulo: 'Revise em intervalos',
-        resumo: 'Faça revisões curtas em dias diferentes para fortalecer a memória.',
-        conteudo: [
-            'Em vez de tentar revisar tudo de uma vez, retorne ao conteúdo em sessões curtas e espaçadas. Por exemplo, revise no dia seguinte, alguns dias depois e novamente na semana seguinte.',
-            'Use perguntas ou cartões de estudo para testar o que lembra antes de consultar as respostas. Ajuste os intervalos conforme os assuntos que achar mais difíceis.',
-        ],
-    },
-    {
-        titulo: 'Desenhe processos e estruturas',
-        resumo: 'Transforme etapas e estruturas da Biologia em esquemas com legendas.',
-        conteudo: [
-            'Desenhe estruturas como células e organelas ou processos como divisão celular e ciclos biogeoquímicos. O desenho não precisa ser artístico: o objetivo é organizar as relações e as etapas.',
-            'Depois, tente refazer o esquema sem consultar suas anotações e acrescente legendas. Isso ajuda a identificar onde cada parte se encaixa no processo.',
-        ],
-    },
-    {
-        titulo: 'Compare conceitos parecidos',
-        resumo: 'Use tabelas para distinguir termos que costumam ser confundidos.',
-        conteudo: [
-            'Monte uma tabela para comparar conceitos como mitose e meiose, células procariontes e eucariontes ou cadeia e teia alimentar.',
-            'Escolha critérios claros para a comparação — função, etapas, resultado e exemplos — e escreva as diferenças com suas próprias palavras.',
-        ],
-    },
-    {
-        titulo: 'Conecte a matéria ao cotidiano',
-        resumo: 'Relacione os conceitos biológicos a exemplos que você observa no dia a dia.',
-        conteudo: [
-            'Procure exemplos concretos para os temas estudados: fermentação na produção de alimentos, seleção natural em populações ou relações ecológicas em um jardim.',
-            'Ao encontrar um exemplo, explique qual conceito ele representa e por quê. Fazer essa conexão torna mais fácil compreender e aplicar o conteúdo em questões novas.',
-        ],
-    },
-    {
-        titulo: 'Aprenda com as questões',
-        resumo: 'Ao corrigir exercícios, descubra por que cada alternativa está certa ou errada.',
-        conteudo: [
-            'Depois de resolver uma questão, não pare ao conferir o gabarito. Explique por que a resposta correta faz sentido e identifique o erro de raciocínio nas alternativas incorretas.',
-            'Anote os assuntos que precisam de revisão e volte a eles antes de tentar questões semelhantes. Assim, cada exercício vira uma oportunidade de entender melhor a matéria.',
-        ],
-    },
-];
+function ImagemDica({ dica }) {
+    const [erroImagem, setErroImagem] = useState(false);
 
-export default function DicasCards() {
+    if (!dica.img || erroImagem) return null;
+
+    return (
+        <Image
+            src={dica.img}
+            alt={`Imagem relacionada a ${dica.titulo}`}
+            width={640}
+            height={360}
+            className={styles.imagemDica}
+            loading="lazy"
+            unoptimized
+            onError={() => setErroImagem(true)}
+        />
+    );
+}
+
+export default function DicasCards({ dicas, erroDicas }) {
     const [dicaAberta, setDicaAberta] = useState(null);
     const [popoutFechando, setPopoutFechando] = useState(false);
     const botaoFecharRef = useRef(null);
@@ -105,9 +74,6 @@ export default function DicasCards() {
     const popout = dicaAberta && createPortal(
         <div
             className={`${styles.popoutBackdrop} ${popoutFechando ? styles.popoutBackdropFechando : ''}`}
-            onClick={(event) => {
-                if (event.target === event.currentTarget) fecharPopout();
-            }}
         >
             <section
                 className={`${styles.popout} ${popoutFechando ? styles.popoutFechando : ''}`}
@@ -115,9 +81,20 @@ export default function DicasCards() {
                 aria-modal="true"
                 aria-labelledby="dica-titulo"
                 onKeyDown={(event) => {
-                    if (event.key === 'Tab') {
+                    if (event.key !== 'Tab') return;
+
+                    const focaveis = event.currentTarget.querySelectorAll(
+                        'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+                    );
+                    const primeiro = focaveis[0];
+                    const ultimo = focaveis[focaveis.length - 1];
+
+                    if (event.shiftKey && document.activeElement === primeiro) {
                         event.preventDefault();
-                        botaoFecharRef.current?.focus();
+                        ultimo?.focus();
+                    } else if (!event.shiftKey && document.activeElement === ultimo) {
+                        event.preventDefault();
+                        primeiro?.focus();
                     }
                 }}
             >
@@ -131,9 +108,22 @@ export default function DicasCards() {
                     ×
                 </button>
                 <h2 id="dica-titulo">{dicaAberta.titulo}</h2>
-                {dicaAberta.conteudo.map((paragrafo) => (
-                    <p key={paragrafo}>{paragrafo}</p>
-                ))}
+                {dicaAberta.conteudo
+                    .split(/\r?\n\s*\r?\n/)
+                    .filter(Boolean)
+                    .map((paragrafo) => (
+                        <p key={paragrafo}>{paragrafo}</p>
+                    ))}
+                {dicaAberta.urlFonte && (
+                    <a
+                        className={styles.linkFonte}
+                        href={dicaAberta.urlFonte}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Consultar fonte
+                    </a>
+                )}
             </section>
         </div>,
         document.body,
@@ -142,22 +132,31 @@ export default function DicasCards() {
     return (
         <>
             <section className={styles.gradeDicas} aria-label="Dicas de estudo">
-                {DICAS.map((dica) => (
-                    <article className={styles.cardDica} key={dica.titulo}>
-                        <h2>{dica.titulo}</h2>
-                        <p>{dica.resumo}</p>
-                        <button
-                            type="button"
-                            className={styles.botaoDica}
-                            onClick={() => {
-                                setPopoutFechando(false);
-                                setDicaAberta(dica);
-                            }}
-                        >
-                            Ver dica
-                        </button>
-                    </article>
-                ))}
+                {erroDicas
+                    ? <p className={styles.estadoDicas} role="alert">Não foi possível carregar as dicas. Tente novamente mais tarde.</p>
+                    : dicas.length > 0
+                        ? dicas.map((dica) => (
+                            <article className={styles.cardDica} key={dica.id}>
+                                <ImagemDica dica={dica} />
+                                <div className={styles.etiquetasDica}>
+                                    <span className={styles.categoriaDica}>{dica.categoria}</span>
+                                    {dica.destaque && <span className={styles.destaqueDica}>Destaque</span>}
+                                </div>
+                                <h2>{dica.titulo}</h2>
+                                <p>{dica.descricao}</p>
+                                <button
+                                    type="button"
+                                    className={styles.botaoDica}
+                                    onClick={() => {
+                                        setPopoutFechando(false);
+                                        setDicaAberta(dica);
+                                    }}
+                                >
+                                    Ver dica
+                                </button>
+                            </article>
+                        ))
+                        : <p className={styles.estadoDicas} role="status">Nenhuma dica disponível no momento.</p>}
             </section>
             {popout}
         </>

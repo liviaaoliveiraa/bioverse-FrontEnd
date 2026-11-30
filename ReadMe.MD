@@ -124,6 +124,8 @@ As requisições realizadas pelo servidor incluem a variável `API_KEY` no cabe�
 
 Exemplos de integração implementada:
 
+- `GET /carreiras` — lista as carreiras exibidas em `/carreiras`.
+- `GET /dicas` — lista as dicas exibidas em `/dicas`.
 - `GET /membros-equipe` — lista os membros exibidos em `/sobre`.
 - `GET /noticias` — lista as notícias usadas pelas áreas pública e administrativa.
 - `POST /noticias` — cria uma notícia.
