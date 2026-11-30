@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import CenarioSakura from '../../components/CenarioSakura/CenarioSakura';
 import styles from './carreira.module.css';
 
 const CARREIRAS = [
@@ -293,9 +294,7 @@ const BLOCOS_LISTA = [
 
 function CartaoCarreira({ carreira, selecionada, aoSelecionar }) {
     return (
-        <article
-            className={`${styles.cartao} ${selecionada ? styles.cartaoSelecionado : ''}`}
-        >
+        <article className={styles.cartao}>
             <span className={styles.area}>{carreira.area}</span>
             <h2 className={styles.cartaoTitulo}>{carreira.nome}</h2>
             <p className={styles.cartaoResumo}>{carreira.descricao[0]}</p>
@@ -333,123 +332,131 @@ export default function CarreirasPage() {
 
     return (
         <main className={styles.pagina}>
-            <header className={styles.cabecalho}>
-                <h1 className={styles.titulo}>Carreiras em Biologia</h1>
-                <p className={styles.subtitulo}>
-                    Conheça profissões da Biologia, o que cada profissional faz, onde pode trabalhar e
-                    quais cursos levam até elas.
-                </p>
-            </header>
-
-            <section className={styles.dicaAxolote} aria-label="Como explorar as carreiras">
-                <div className={styles.textoDica}>
-                    <h2 className={styles.tituloDica}>Encontre seu caminho na Biologia</h2>
-                    <p>
-                        Escolha uma área e clique em um card de carreira para abrir todas as informações.
-                    </p>
-                </div>
-                <Image
-                    src="/axoloti.gif"
-                    alt="Axolote animado acompanhando a exploração das carreiras"
-                    width={1000}
-                    height={637}
-                    unoptimized
-                    className={styles.axolote}
-                />
-            </section>
-
-            <div className={styles.filtros} role="group" aria-label="Filtrar carreiras por área">
-                {AREAS.map((area) => (
-                    <button
-                        key={area}
-                        type="button"
-                        className={`${styles.filtro} ${area === areaAtiva ? styles.filtroAtivo : ''}`}
-                        aria-pressed={area === areaAtiva}
-                        onClick={() => {
-                            setCarreiraSelecionada(null);
-                            setAreaAtiva(area);
-                        }}
-                    >
-                        {area}
-                    </button>
-                ))}
+            <div className={styles.fundoCenario}>
+                <CenarioSakura />
             </div>
-
-            <div className={styles.grade}>
-                {carreirasFiltradas.map((carreira) => (
-                    <CartaoCarreira
-                        key={carreira.id}
-                        carreira={carreira}
-                        selecionada={carreiraSelecionada?.id === carreira.id}
-                        aoSelecionar={(selecionada) => {
-                            setCarreiraSelecionada((atual) => (
-                                atual?.id === selecionada.id ? null : selecionada
-                            ));
-                        }}
+            <div className={styles.conteudo}>
+                <h1 className={styles.titulo}>
+                    <Image
+                        src="/carreiras.png"
+                        alt="Carreiras em Biologia"
+                        width={1379}
+                        height={613}
+                        priority
+                        className={styles.logoCarreiras}
                     />
-                ))}
-            </div>
+                </h1>
 
-            <dialog
-                ref={detalhesRef}
-                id="detalhes-carreira"
-                className={styles.modalDetalhes}
-                aria-labelledby="titulo-detalhes-carreira"
-                onClose={() => setCarreiraSelecionada(null)}
-                onClick={(evento) => {
-                    if (evento.target === evento.currentTarget) {
-                        evento.currentTarget.close();
-                    }
-                }}
-                onKeyDown={(evento) => {
-                    if (evento.key === 'Escape') {
-                        evento.preventDefault();
-                        evento.currentTarget.close();
-                    }
-                }}
-            >
-                {carreiraSelecionada && (
-                    <div className={styles.conteudoDetalhes}>
-                        <header className={styles.cabecalhoDetalhes}>
-                            <div>
-                                <span className={styles.area}>{carreiraSelecionada.area}</span>
-                                <h2 id="titulo-detalhes-carreira" className={styles.cartaoTitulo}>
-                                    {carreiraSelecionada.nome}
-                                </h2>
-                            </div>
-                            <button
-                                type="button"
-                                className={styles.botaoFechar}
-                                onClick={() => detalhesRef.current?.close()}
-                            >
-                                Fechar
-                            </button>
-                        </header>
-
-                        {carreiraSelecionada.descricao.map((paragrafo) => (
-                            <p key={paragrafo} className={styles.paragrafo}>
-                                {paragrafo}
-                            </p>
-                        ))}
-
-                        {BLOCOS_LISTA.map(({ chave, titulo }) => (
-                            <section key={chave} className={styles.bloco}>
-                                <h3 className={styles.blocoTitulo}>{titulo}</h3>
-                                <ul className={styles.lista}>
-                                    {carreiraSelecionada[chave].map((item) => (
-                                        <li key={item}>{item}</li>
-                                    ))}
-                                </ul>
-                            </section>
-                        ))}
-
-                        <section className={styles.bloco}>
-                            <h3 className={styles.blocoTitulo}>Salário médio</h3>
-                            <p className={styles.paragrafo}>{carreiraSelecionada.salario}</p>
-                        </section>
+                <section className={styles.dicaAxolote} aria-label="Como explorar as carreiras">
+                    <div className={styles.textoDica}>
+                        <h2 className={styles.tituloDica}>Encontre seu caminho na Biologia</h2>
+                        <p>
+                            Escolha uma área e clique em um card de carreira para abrir todas as informações.
+                        </p>
                     </div>
-                )}
-            </dialog>
+                    <Image
+                        src="/axoloti.gif"
+                        alt="Axolote animado explicando como explorar as carreiras"
+                        width={1000}
+                        height={637}
+                        unoptimized
+                        className={styles.axolote}
+                    />
+                </section>
+
+                <div className={styles.filtros} role="group" aria-label="Filtrar carreiras por área">
+                    {AREAS.map((area) => (
+                        <button
+                            key={area}
+                            type="button"
+                            className={`${styles.filtro} ${area === areaAtiva ? styles.filtroAtivo : ''}`}
+                            aria-pressed={area === areaAtiva}
+                            onClick={() => {
+                                setCarreiraSelecionada(null);
+                                setAreaAtiva(area);
+                            }}
+                        >
+                            {area}
+                        </button>
+                    ))}
+                </div>
+
+                <div className={styles.grade}>
+                    {carreirasFiltradas.map((carreira) => (
+                        <CartaoCarreira
+                            key={carreira.id}
+                            carreira={carreira}
+                            selecionada={carreiraSelecionada?.id === carreira.id}
+                            aoSelecionar={(selecionada) => {
+                                setCarreiraSelecionada((atual) => (
+                                    atual?.id === selecionada.id ? null : selecionada
+                                ));
+                            }}
+                        />
+                    ))}
+                </div>
+
+                <dialog
+                    ref={detalhesRef}
+                    id="detalhes-carreira"
+                    className={styles.modalDetalhes}
+                    aria-labelledby="titulo-detalhes-carreira"
+                    onClose={() => setCarreiraSelecionada(null)}
+                    onClick={(evento) => {
+                        if (evento.target === evento.currentTarget) {
+                            evento.currentTarget.close();
+                        }
+                    }}
+                    onKeyDown={(evento) => {
+                        if (evento.key === 'Escape') {
+                            evento.preventDefault();
+                            evento.currentTarget.close();
+                        }
+                    }}
+                >
+                    {carreiraSelecionada && (
+                        <div className={styles.conteudoDetalhes}>
+                            <header className={styles.cabecalhoDetalhes}>
+                                <div>
+                                    <span className={styles.area}>{carreiraSelecionada.area}</span>
+                                    <h2 id="titulo-detalhes-carreira" className={styles.cartaoTitulo}>
+                                        {carreiraSelecionada.nome}
+                                    </h2>
+                                </div>
+                                <button
+                                    type="button"
+                                    className={styles.botaoFechar}
+                                    onClick={() => detalhesRef.current?.close()}
+                                >
+                                    Fechar
+                                </button>
+                            </header>
+
+                            {carreiraSelecionada.descricao.map((paragrafo) => (
+                                <p key={paragrafo} className={styles.paragrafo}>
+                                    {paragrafo}
+                                </p>
+                            ))}
+
+                            {BLOCOS_LISTA.map(({ chave, titulo }) => (
+                                <section key={chave} className={styles.bloco}>
+                                    <h3 className={styles.blocoTitulo}>{titulo}</h3>
+                                    <ul className={styles.lista}>
+                                        {carreiraSelecionada[chave].map((item) => (
+                                            <li key={item}>{item}</li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            ))}
+
+                            <section className={styles.bloco}>
+                                <h3 className={styles.blocoTitulo}>Salário médio</h3>
+                                <p className={styles.paragrafo}>{carreiraSelecionada.salario}</p>
+                            </section>
+                        </div>
+                    )}
+                </dialog>
+            </div>
         </main>
     );
 }
