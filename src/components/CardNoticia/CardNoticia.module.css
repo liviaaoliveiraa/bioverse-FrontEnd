@@ -6,7 +6,7 @@
     border-radius: 20px;
     overflow: hidden;
     border: 3px solid #d987ad;
-    box-shadow: 0 6px 16px rgba(30, 55, 45, 0.2);
+    box-shadow: 4px 5px 0 #b7c49b;
     color: #854a66;
     font-family: 'Agrave Pro', sans-serif;
     transition: transform 0.2s, box-shadow 0.2s;
@@ -14,7 +14,7 @@
 
 .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 9px 20px rgba(30, 55, 45, 0.25);
+    box-shadow: 6px 7px 0 #b7c49b;
 }
 
 .carrosselNoticias {
@@ -96,25 +96,33 @@
 }
 
 .linkTodasNoticias {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: fit-content;
     margin: 4px 0 0 auto;
+    padding: 10px 16px;
+    border: 1px solid #d987ad;
+    border-radius: 10px;
+    background-color: #fff8e8;
     color: #d987ad;
-    font-family: 'Agrave Pro', sans-serif;
-    font-size: 17px;
+    font-family: 'Mulish', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     text-align: right;
     text-decoration: none;
-    transition: color 0.2s;
+    transition: color 0.2s, transform 0.2s;
 }
 
 .linkTodasNoticias:hover {
+    transform: translateY(-5px);
     color: #b85f89;
-    text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 .linkTodasNoticias:focus-visible {
-    border-radius: 2px;
+    border-radius: 10px;
     outline: 2px solid #d987ad;
     outline-offset: 3px;
 }
@@ -194,16 +202,26 @@
 
 .botao {
     display: inline-block;
+    box-sizing: border-box;
+    width: 150px;
     align-self: flex-start;
     margin-top: auto;
-    background-color: #d987ad;
+    text-align: center;
+    white-space: nowrap;
+    background-color: #9bc27c;
     color: #ffffff;
     text-decoration: none;
-    padding: 9px 16px;
+    padding: 9px 14px;
     border-radius: 10px;
-    font-size: 14px;
+    border: 2px solid #ffffff;
+    font-family: 'Mulish', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 .botao:hover {
-    background-color: #854a66;
+    background-color: #9bc27c;
+    filter: brightness(0.92);
 }
