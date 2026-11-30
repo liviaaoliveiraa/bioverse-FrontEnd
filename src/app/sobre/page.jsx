@@ -44,7 +44,7 @@ export default async function SobrePage() {
 
                 <div className={styles.heroConteudo}>
                     <span className={styles.etiqueta}>NOSSO UNIVERSO</span>
-                    <h1>Conheça a BioVerse</h1>
+                    <h1>Conheça o BioVerse</h1>
                     <p>
                         Um espaço onde a curiosidade encontra a ciência
                         e cada descoberta abre caminho para um novo aprendizado.
@@ -119,7 +119,7 @@ export default async function SobrePage() {
                             <p>
                                 Agradecemos pela orientação, pelos ensinamentos
                                 e pelas contribuições durante o desenvolvimento
-                                da BioVerse.
+                                do BioVerse.
                             </p>
                         </article>
 
