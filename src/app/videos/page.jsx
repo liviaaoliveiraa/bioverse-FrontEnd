@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
 import { chamarApi } from '../lib/api.js';
+import VideosFiltrados from './VideosFiltrados';
 import styles from './videos.module.css';
 
 export default async function VideosPage() {
@@ -57,38 +58,7 @@ export default async function VideosPage() {
             </span>
           </span>
         </h1>
-        <section className={styles.listaVideos} aria-label="Vídeos de Biologia">
-          {videos.length > 0
-            ? videos.map((video) => (
-              <article className={styles.cardVideo} key={video.id}>
-                <div className={styles.areaMiniatura}>
-                  <img
-                    className={styles.miniatura}
-                    src={video.thumbnail}
-                    alt={`Miniatura do vídeo: ${video.titulo}`}
-                    loading="lazy"
-                  />
-                  <span className={`${styles.duracao} secondaryText`}>
-                    {video.duracao.replace(/:{2,}/g, ':')}
-                  </span>
-                </div>
-                <div className={styles.dadosVideo}>
-                  <span className={`${styles.disciplina} secondaryText`}>{video.disciplina}</span>
-                  <h2>{video.titulo}</h2>
-                  <p>{video.descricao}</p>
-                  <a
-                    className={styles.linkVideo}
-                    href={video.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Assistir vídeo
-                  </a>
-                </div>
-              </article>
-            ))
-            : <p className={styles.semVideos}>Nenhum vídeo publicado no momento.</p>}
-        </section>
+        <VideosFiltrados videos={videos} />
       </div>
     </main>
   );

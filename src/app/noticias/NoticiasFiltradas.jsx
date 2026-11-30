@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import CardNoticia from '../../components/CardNoticia/CardNoticia';
 import styles from './noticias.module.css';
 
@@ -17,27 +18,34 @@ export default function NoticiasFiltradas({ noticias }) {
 
     return (
         <>
-            <nav className={styles.filtrosCategorias} aria-label="Categorias das notícias">
-                <button
-                    className={`${styles.filtroCategoria} ${!categoriaSelecionada ? styles.filtroCategoriaAtivo : ''}`}
-                    type="button"
-                    aria-pressed={!categoriaSelecionada}
-                    onClick={() => setCategoriaSelecionada('')}
-                >
-                    Todas
-                </button>
-                {categorias.map((categoria) => (
-                    <button
-                        className={`${styles.filtroCategoria} ${categoriaSelecionada === categoria ? styles.filtroCategoriaAtivo : ''}`}
-                        key={categoria}
-                        type="button"
-                        aria-pressed={categoriaSelecionada === categoria}
-                        onClick={() => setCategoriaSelecionada(categoria)}
+            <div className={styles.filtrosCategorias}>
+                <details className={styles.seletorCategoria}>
+                    <summary
+                        className={styles.filtroCategoria}
+                        aria-label={`Filtrar notícias por categoria. Seleção atual: ${categoriaSelecionada || 'Todas'}.`}
                     >
-                        {categoria}
-                    </button>
-                ))}
-            </nav>
+                        <span>{categoriaSelecionada || 'Filtrar por categoria'}</span>
+                        <ChevronDown size={18} aria-hidden="true" />
+                    </summary>
+                    <ul className={styles.opcoesCategoria} aria-label="Categorias das notícias">
+                        {['Todas', ...categorias].map((categoria) => (
+                            <li key={categoria}>
+                                <button
+                                    type="button"
+                                    className={`${styles.opcaoCategoria} ${categoria === (categoriaSelecionada || 'Todas') ? styles.opcaoCategoriaAtiva : ''}`}
+                                    aria-pressed={categoria === (categoriaSelecionada || 'Todas')}
+                                    onClick={(evento) => {
+                                        setCategoriaSelecionada(categoria === 'Todas' ? '' : categoria);
+                                        evento.currentTarget.closest('details').open = false;
+                                    }}
+                                >
+                                    {categoria}
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </details>
+            </div>
             <section className={styles.lista} aria-label="Todas as notícias">
                 {filtradas.map((noticia) => (
                     <CardNoticia
