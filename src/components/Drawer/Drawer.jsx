@@ -29,7 +29,7 @@ const LINKS = [
   { href: '/sobre', label: 'Sobre nós', Icon: Info },
 ];
 
-export default function Drawer({ isOpen, onClose }) {
+export default function Drawer({ isOpen, onClose, onNavigate }) {
   const pathname = usePathname();
 
   // fecha com ESC
@@ -92,6 +92,7 @@ export default function Drawer({ isOpen, onClose }) {
                 href={href}
                 className={`${styles.link} ${active ? styles.active : ''}`}
                 aria-current={active ? 'page' : undefined}
+                onClick={(event) => onNavigate?.(event, href)}
               >
                 <Icon size={20} aria-hidden="true" />
                 <span className={styles.linkLabel}>{label}</span>

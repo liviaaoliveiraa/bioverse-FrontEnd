@@ -205,6 +205,28 @@
     background: #49a878;
 }
 
+.homeLink {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--green);
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+}
+
+.homeLink:hover {
+    background: #ebe5d1;
+    color: var(--green-dark);
+}
+
+.homeLink:focus-visible {
+    outline: 3px solid #70a989;
+    outline-offset: 2px;
+}
+
 .content {
     width: min(1200px, 100%);
     margin: 0 auto;

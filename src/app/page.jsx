@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { BookOpen, Briefcase, ClipboardCheck, Info } from 'lucide-react';
+import { Video, Briefcase, ClipboardCheck, Info } from 'lucide-react';
 import logoBranca from '../assets/escrita-clara.png';
 import CenarioSakura from '../components/CenarioSakura/CenarioSakura';
 import CardMateria from '../components/CardMateria/CardMateria';
@@ -10,9 +10,9 @@ import styles from './page.module.css';
 
 const acessos = [
     {
-        icone: <BookOpen size={32} aria-hidden="true" />,
-        titulo: 'Matérias',
-        link: '/materias',
+        icone: <Video size={32} aria-hidden="true" />,
+        titulo: 'Vídeos',
+        link: '/videos',
     },
     {
         icone: <ClipboardCheck size={32} aria-hidden="true" />,
