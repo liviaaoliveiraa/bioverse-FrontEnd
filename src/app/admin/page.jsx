@@ -47,7 +47,6 @@ export default async function AdminPage() {
                     <h1>Visão geral</h1>
                     <p>Acompanhe os principais indicadores do BioVerse.</p>
                 </div>
-                <Link className={styles.primaryButton} href="/admin/noticias/nova">Cadastrar notícia <ArrowRight size={16} /></Link>
             </div>
 
             {erroNoticias && <div className={styles.errorState} role="alert">Não foi possível carregar os dados das notícias. {erroNoticias}</div>}
@@ -55,9 +54,11 @@ export default async function AdminPage() {
             <section className={styles.statsGrid} aria-label="Resumo do portal">
                 {estatisticas.map(({ label, value, Icon, note }) => (
                     <article className={styles.statCard} key={label}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', color: '#648170' }}>
+                        <div className={styles.statHeader}>
                             <span className={styles.statLabel}>{label}</span>
-                            <Icon size={18} aria-hidden="true" />
+                            <span className={styles.statIcon}>
+                                <Icon size={18} aria-hidden="true" />
+                            </span>
                         </div>
                         <div className={styles.statValue}>{value}</div>
                         <div className={styles.statFootnote}>{note}</div>

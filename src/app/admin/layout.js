@@ -1,16 +1,5 @@
-import { Show, SignOutButton } from '@clerk/nextjs';
+import AdminShell from './AdminShell';
 
 export default function AdminLayout({ children }) {
-    return (
-        <>
-            <Show when="signed-in">
-                <nav>
-                    <SignOutButton redirectUrl="/admin/login">
-                        <button type="button">Sair</button>
-                    </SignOutButton>
-                </nav>
-            </Show>
-            {children}
-        </>
-    );
+    return <AdminShell>{children}</AdminShell>;
 }

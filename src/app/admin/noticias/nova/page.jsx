@@ -1,9 +1,20 @@
 import { requireAdmin } from '../../../lib/auth.js';
 import NoticiaForm from '../NoticiaForm.jsx';
+import { listarCategoriasNoticiasAdmin } from '../actions.js';
 import styles from '../../admin.module.css';
 
 export default async function NovaNoticiaPage() {
     await requireAdmin();
+    let categorias = [];
+    let erroCategorias = '';
+
+    try {
+        categorias = await listarCategoriasNoticiasAdmin();
+    } catch (falha) {
+        erroCategorias = falha instanceof Error
+            ? falha.message
+            : 'Não foi possível carregar as categorias.';
+    }
 
     return <>
         <div className={styles.pageHeading}>
@@ -12,6 +23,7 @@ export default async function NovaNoticiaPage() {
                 <p>Preencha os dados para publicar uma notícia no BioVerse.</p>
             </div>
         </div>
-        <NoticiaForm />
+        {erroCategorias && <div className={styles.errorState} role="alert">Não foi possível carregar as categorias. {erroCategorias}</div>}
+        <NoticiaForm categorias={categorias} />
     </>;
 }

@@ -15,7 +15,7 @@ export default function RootLayout({ children }) {
             <body>
                 <ClerkProvider
                     localization={ptBR}
-                    signInUrl="/admin/login"
+                    signInUrl="/login"
                     signInFallbackRedirectUrl="/admin"
                 >
                     <Header>

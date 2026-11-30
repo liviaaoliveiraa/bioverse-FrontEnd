@@ -21,13 +21,21 @@ export default function NoticiasTable({ noticias }) {
     const router = useRouter();
     const [busca, setBusca] = useState('');
     const [filtro, setFiltro] = useState('todas');
+    const [categoriaSelecionada, setCategoriaSelecionada] = useState('');
     const [excluindo, iniciarTransicao] = useTransition();
+
+    const categorias = useMemo(() => [...new Set(
+        noticias
+            .map((noticia) => typeof noticia?.categoria === 'string' ? noticia.categoria.trim() : '')
+            .filter(Boolean),
+    )].sort((a, b) => a.localeCompare(b, 'pt-BR')), [noticias]);
 
     const filtradas = useMemo(() => noticias.filter((noticia) => {
         const correspondeTitulo = (noticia.titulo || '').toLocaleLowerCase('pt-BR').includes(busca.toLocaleLowerCase('pt-BR'));
         const correspondeStatus = filtro === 'todas' || publicada(noticia) === (filtro === 'publicadas');
-        return correspondeTitulo && correspondeStatus;
-    }), [noticias, busca, filtro]);
+        const correspondeCategoria = !categoriaSelecionada || noticia.categoria === categoriaSelecionada;
+        return correspondeTitulo && correspondeStatus && correspondeCategoria;
+    }), [noticias, busca, filtro, categoriaSelecionada]);
 
     function excluir(id, titulo) {
         if (!window.confirm(`Tem certeza que deseja excluir "${titulo}"? Essa ação não pode ser desfeita.`)) return;
@@ -62,6 +70,27 @@ export default function NoticiasTable({ noticias }) {
                     <Plus size={17} /> Cadastrar notícia
                 </Link>
             </div>
+            <nav className={styles.categoryTabs} aria-label="Filtrar notícias por categoria">
+                <button
+                    className={`${styles.categoryTab} ${!categoriaSelecionada ? styles.categoryTabActive : ''}`}
+                    type="button"
+                    aria-pressed={!categoriaSelecionada}
+                    onClick={() => setCategoriaSelecionada('')}
+                >
+                    Todas
+                </button>
+                {categorias.map((categoria) => (
+                    <button
+                        className={`${styles.categoryTab} ${categoriaSelecionada === categoria ? styles.categoryTabActive : ''}`}
+                        key={categoria}
+                        type="button"
+                        aria-pressed={categoriaSelecionada === categoria}
+                        onClick={() => setCategoriaSelecionada(categoria)}
+                    >
+                        {categoria}
+                    </button>
+                ))}
+            </nav>
             <div className={styles.tableWrap}>
                 <table className={styles.table}>
                     <thead>

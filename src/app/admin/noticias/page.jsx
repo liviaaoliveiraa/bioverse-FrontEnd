@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { requireAdmin } from '../../lib/auth.js';
 import { listarNoticiasAdmin } from './actions.js';
 import NoticiasTable from './NoticiasTable.jsx';
@@ -23,7 +22,6 @@ export default async function AdminNoticiasPage() {
                 <h1>Notícias</h1>
                 <p>Gerencie publicações, rascunhos e atualizações do portal.</p>
             </div>
-            <Link className={styles.primaryButton} href="/admin/noticias/nova">Cadastrar notícia</Link>
         </div>
         {erro
             ? <div className={styles.errorState} role="alert">Erro ao carregar notícias: {erro}</div>
