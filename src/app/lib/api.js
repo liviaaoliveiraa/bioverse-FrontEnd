@@ -2,6 +2,14 @@ export const API_URL = (
     process.env.API_URL ?? 'https://bioverse-back.onrender.com/api'
 ).replace(/\/$/, '');
 
+export async function chamarApi(caminho, opcoes = {}) {
+    const resposta = await fetch(`${API_URL}${caminho}`, opcoes);
+    if (!resposta.ok) {
+        throw new Error(`Falha na API (${resposta.status})`);
+    }
+    return resposta.json();
+}
+
 export function extrairLista(dados) {
     if (Array.isArray(dados)) return dados;
     if (Array.isArray(dados?.noticias)) return dados.noticias;
