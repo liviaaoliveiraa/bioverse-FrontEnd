@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
 import EquipeCards from './EquipeCards';
+import ProjetoLink from './ProjetoLink';
 import { chamarApi } from '../lib/api.js';
 import styles from './sobre.module.css';
 
@@ -45,22 +46,30 @@ export default async function SobrePage() {
 
                 <div className={styles.heroConteudo}>
                     <h1 className={styles.heroTitulo}>
-                        <Image
-                            src="/sobrenos.png"
-                            alt="Sobre nós"
-                            width={1116}
-                            height={548}
-                            priority
-                            className={styles.heroTituloImagem}
-                        />
+                        <span className={styles.heroTituloFrame}>
+                            <Image
+                                src="/sobrenos.png"
+                                alt="Sobre nós"
+                                width={1116}
+                                height={548}
+                                priority
+                                className={styles.heroTituloImagem}
+                            />
+                            <span className={styles.sparklesSobre} aria-hidden="true">
+                                <span className={`${styles.sparkleSobre} ${styles.sparkleSobreUm}`}>✦</span>
+                                <span className={`${styles.sparkleSobre} ${styles.sparkleSobreDois}`}>✧</span>
+                                <span className={`${styles.sparkleSobre} ${styles.sparkleSobreTres}`}>✦</span>
+                                <span className={`${styles.sparkleSobre} ${styles.sparkleSobreQuatro}`}>✧</span>
+                                <span className={`${styles.sparkleSobre} ${styles.sparkleSobreCinco}`}>✦</span>
+                                <span className={`${styles.sparkleSobre} ${styles.sparkleSobreSeis}`}>✧</span>
+                            </span>
+                        </span>
                     </h1>
                     <p>
                         Um espaço onde a curiosidade encontra a ciência
                         e cada descoberta abre caminho para um novo aprendizado.
                     </p>
-                    <a href="#projeto" className={styles.botao}>
-                        Conheça nosso projeto
-                    </a>
+                    <ProjetoLink />
                 </div>
             </section>
 
