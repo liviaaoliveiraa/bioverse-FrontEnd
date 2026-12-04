@@ -3,10 +3,6 @@ import styles from '../admin.module.css';
 import { listarNoticiasAdmin } from './actions.js';
 import NoticiasTable from './NoticiasTable.jsx';
 
-export const metadata = {
-    title: 'Gerenciar notícias',
-};
-
 export default async function AdminNoticiasPage() {
     await requireAdmin();
     let noticias = [];

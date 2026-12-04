@@ -28,10 +28,6 @@ async function buscarEquipe() {
     return equipe.sort((a, b) => a.ordem - b.ordem);
 }
 
-export const metadata = {
-    title: 'Sobre nós',
-};
-
 export default async function SobrePage() {
     let equipe = [];
     let erroEquipe = false;

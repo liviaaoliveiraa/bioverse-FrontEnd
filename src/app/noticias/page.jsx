@@ -4,10 +4,6 @@ import { buscarNoticias } from '../lib/noticias.js';
 import NoticiasFiltradas from './NoticiasFiltradas';
 import styles from './noticias.module.css';
 
-export const metadata = {
-    title: 'Notícias',
-};
-
 export default async function NoticiasPage() {
     const noticias = await buscarNoticias();
 

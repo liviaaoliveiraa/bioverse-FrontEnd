@@ -4,10 +4,6 @@ import Link from 'next/link';
 import CenarioSakura from '../../components/CenarioSakura/CenarioSakura';
 import styles from './acesso-negado.module.css';
 
-export const metadata = {
-    title: 'Acesso negado',
-};
-
 export default function AcessoNegadoPage() {
     return (
         <main className={styles.pagina}>

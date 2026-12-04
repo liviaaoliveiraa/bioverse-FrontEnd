@@ -5,10 +5,6 @@ import SapoPixel from '../../components/SapoPixel/SapoPixel';
 import bioverseClerkAppearance from '../lib/clerkAppearance.js';
 import styles from '../login/login.module.css';
 
-export const metadata = {
-    title: 'Criar conta',
-};
-
 export default function CadastroPage() {
     return (
         <main className={styles.loginPage}>

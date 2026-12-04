@@ -21,10 +21,6 @@ const FORMATOS = [
   },
 ];
 
-export const metadata = {
-    title: 'Simulado',
-};
-
 export default function SimuladoPage() {
   return (
     <main className={styles.page}>

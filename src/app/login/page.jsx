@@ -5,10 +5,6 @@ import SapoPixel from '../../components/SapoPixel/SapoPixel';
 import bioverseClerkAppearance from '../lib/clerkAppearance.js';
 import styles from './login.module.css';
 
-export const metadata = {
-    title: 'Entrar',
-};
-
 export default function Login() {
     return (
         <main className={styles.loginPage}>

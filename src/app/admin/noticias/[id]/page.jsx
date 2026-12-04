@@ -3,10 +3,6 @@ import styles from '../../admin.module.css';
 import { buscarNoticiaAdmin, listarCategoriasNoticiasAdmin } from '../actions.js';
 import NoticiaForm from '../NoticiaForm.jsx';
 
-export const metadata = {
-    title: 'Editar notícia',
-};
-
 export default async function EditarNoticiaPage({ params }) {
     await requireAdmin();
     const { id } = await params;

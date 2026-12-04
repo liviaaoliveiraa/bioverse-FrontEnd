@@ -4,10 +4,6 @@ import { chamarApi } from '../lib/api.js';
 import VideosFiltrados from './VideosFiltrados';
 import styles from './videos.module.css';
 
-export const metadata = {
-    title: 'Vídeos',
-};
-
 export default async function VideosPage() {
   const dados = await chamarApi('/videos', {
     next: { revalidate: 300 },

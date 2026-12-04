@@ -38,10 +38,6 @@ function extrairQuestoes(resposta) {
     return questoes;
 }
 
-export const metadata = {
-    title: 'Painel administrativo',
-};
-
 export default async function AdminPage() {
     await requireAdmin();
 

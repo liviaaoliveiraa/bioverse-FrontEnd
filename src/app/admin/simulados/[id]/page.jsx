@@ -23,10 +23,6 @@ function validarQuestoes(questoes, simuladoId) {
     }
 }
 
-export const metadata = {
-    title: 'Questões do simulado',
-};
-
 export default async function AdminEditarSimuladoPage({ params }) {
     await requireAdmin();
     const { id } = await params;

@@ -7,10 +7,6 @@ import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
 import { isSeedAdministrator } from '../lib/seedAdmin.js';
 import styles from './perfil.module.css';
 
-export const metadata = {
-    title: 'Meu perfil',
-};
-
 export default async function PerfilPage() {
     const user = await currentUser();
     if (!user) {

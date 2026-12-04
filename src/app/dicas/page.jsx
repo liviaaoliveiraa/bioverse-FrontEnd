@@ -36,10 +36,6 @@ async function buscarDicas() {
   return dados;
 }
 
-export const metadata = {
-    title: 'Dicas de estudo',
-};
-
 export default async function DicasPage() {
   let dicas = [];
   let erroDicas = false;

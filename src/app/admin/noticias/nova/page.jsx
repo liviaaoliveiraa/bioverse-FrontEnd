@@ -3,10 +3,6 @@ import styles from '../../admin.module.css';
 import { listarCategoriasNoticiasAdmin } from '../actions.js';
 import NoticiaForm from '../NoticiaForm.jsx';
 
-export const metadata = {
-    title: 'Cadastrar notícia',
-};
-
 export default async function NovaNoticiaPage() {
     await requireAdmin();
     let categorias = [];
