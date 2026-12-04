@@ -50,7 +50,7 @@ export default async function DicasPage() {
   return (
     <main className={styles.pagina}>
       <div className={styles.fundoCenario}>
-        <CenarioSapo />
+        <CenarioSapo preserveAspectRatio="none" />
       </div>
       <div className={styles.conteudo}>
         <h1 className={styles.titulo}>

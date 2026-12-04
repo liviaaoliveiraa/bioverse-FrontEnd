@@ -12,6 +12,7 @@
     --raio: 14px;
 
     position: relative;
+    isolation: isolate;
     display: flex;
     flex: 1;
     min-height: 100vh;
@@ -21,13 +22,6 @@
     color: var(--cor-primaria);
     font-family: 'Agrave Pro', sans-serif;
     line-height: 1.5;
-}
-
-.fundoCenario {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
 }
 
 .conteudo {

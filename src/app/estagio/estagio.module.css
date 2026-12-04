@@ -1,5 +1,5 @@
 .pagina {
-    --cor-fundo: transparent;
+    --cor-fundo: #719b9b;
     --cor-superficie: rgba(250, 244, 222, 0.96);
     --cor-superficie-hover: #fff8e8;
     --cor-texto: #344b35;
@@ -25,9 +25,12 @@
 }
 
 .fundoCenario {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
     z-index: 0;
+    height: 100vh;
     pointer-events: none;
 }
 

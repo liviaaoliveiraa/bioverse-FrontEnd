@@ -72,9 +72,7 @@ export default function CarreirasClient({ carreiras, erroCarreiras }) {
 
     return (
         <main className={styles.pagina}>
-            <div className={styles.fundoCenario}>
-                <CenarioSakura />
-            </div>
+            <CenarioSakura preserveAspectRatio="xMidYMin meet" />
             <div className={styles.conteudo}>
                 <h1 className={styles.titulo}>
                     <span className={styles.logoCarreirasFrame}>
