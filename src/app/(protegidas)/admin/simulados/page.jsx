@@ -1,4 +1,4 @@
-import { requireAdmin } from '../../lib/auth.js';
+import { requireAdmin } from '../../../lib/auth.js';
 import styles from '../admin.module.css';
 import { listarSimuladosAdmin } from './actions.js';
 import SimuladosTable from './SimuladosTable.jsx';

@@ -1,4 +1,4 @@
-import { requireAdmin } from '../../lib/auth.js';
+import { requireAdmin } from '../../../lib/auth.js';
 import { listarNoticiasAdmin } from './actions.js';
 import NoticiasTable from './NoticiasTable.jsx';
 import styles from '../admin.module.css';
