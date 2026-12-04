@@ -19,9 +19,10 @@
 
 .imagem {
     display: block;
-    width: 100%;
+    width: min(100%, 680px);
     height: auto;
-    max-height: 520px;
+    max-height: 380px;
+    margin-inline: auto;
     object-fit: cover;
     border-radius: 16px;
 }
@@ -49,14 +50,16 @@
 
 .fontes h2 {
     margin: 0 0 12px;
+    color: #d987ad;
     font-size: 20px;
 }
 
 .fontes ul {
     display: grid;
     margin: 0;
-    padding-left: 20px;
+    padding-left: 0;
     gap: 8px;
+    list-style: none;
 }
 
 .fontes a {

@@ -1,9 +1,9 @@
 import { ArrowRight, ClipboardList, Newspaper } from 'lucide-react';
 import Link from 'next/link';
 import { requireAdmin } from '../lib/auth.js';
+import styles from './admin.module.css';
 import { listarNoticiasAdmin } from './noticias/actions.js';
 import { listarQuestoesAdmin } from './simulados/actions.js';
-import styles from './admin.module.css';
 
 function extrairNoticias(resposta) {
     if (Array.isArray(resposta)) return resposta;
@@ -37,6 +37,10 @@ function extrairQuestoes(resposta) {
     }
     return questoes;
 }
+
+export const metadata = {
+    title: 'Painel administrativo',
+};
 
 export default async function AdminPage() {
     await requireAdmin();

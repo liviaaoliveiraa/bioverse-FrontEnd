@@ -33,6 +33,10 @@ async function buscarCarreiras() {
     return dados.carreiras;
 }
 
+export const metadata = {
+    title: 'Carreiras',
+};
+
 export default async function CarreirasPage() {
     let carreiras = [];
     let erroCarreiras = false;

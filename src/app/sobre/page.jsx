@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
+import { chamarApi } from '../lib/api.js';
 import EquipeCards from './EquipeCards';
 import ProjetoLink from './ProjetoLink';
-import { chamarApi } from '../lib/api.js';
 import styles from './sobre.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -27,6 +27,10 @@ async function buscarEquipe() {
 
     return equipe.sort((a, b) => a.ordem - b.ordem);
 }
+
+export const metadata = {
+    title: 'Sobre nós',
+};
 
 export default async function SobrePage() {
     let equipe = [];

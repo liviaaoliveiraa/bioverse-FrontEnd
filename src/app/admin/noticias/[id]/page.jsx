@@ -1,7 +1,11 @@
 import { requireAdmin } from '../../../lib/auth.js';
+import styles from '../../admin.module.css';
 import { buscarNoticiaAdmin, listarCategoriasNoticiasAdmin } from '../actions.js';
 import NoticiaForm from '../NoticiaForm.jsx';
-import styles from '../../admin.module.css';
+
+export const metadata = {
+    title: 'Editar notícia',
+};
 
 export default async function EditarNoticiaPage({ params }) {
     await requireAdmin();

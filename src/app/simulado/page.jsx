@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { ArrowRight, Lightbulb, Newspaper, Video } from 'lucide-react';
+import Link from 'next/link';
 import CenarioSakura from '../../components/CenarioSakura/CenarioSakura';
 import styles from './simulado.module.css';
 
@@ -20,6 +20,10 @@ const FORMATOS = [
     title: 'Notícias',
   },
 ];
+
+export const metadata = {
+    title: 'Simulado',
+};
 
 export default function SimuladoPage() {
   return (

@@ -226,3 +226,18 @@
     background-color: #9bc27c;
     transform: translateY(-3px);
 }
+
+@media (min-width: 481px) and (max-width: 1100px) {
+    .setaAnterior {
+        left: 4px;
+    }
+
+    .setaProxima {
+        right: 4px;
+    }
+
+    .trilhoNoticias {
+        padding-right: 48px;
+        padding-left: 48px;
+    }
+}

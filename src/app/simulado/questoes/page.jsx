@@ -24,6 +24,10 @@ function validarQuestoes(questoes) {
   }
 }
 
+export const metadata = {
+  title: 'Questões do simulado',
+};
+
 export default async function QuestoesPage() {
   const dadosQuestoes = await chamarApi('/questoes-simulados', {
     next: { revalidate: 300 },

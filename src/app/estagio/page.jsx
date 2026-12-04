@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import {
     ArrowUpRight,
     Building2,
@@ -7,13 +6,14 @@ import {
     MapPin,
     Wallet,
 } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
 import { chamarApi } from '../lib/api';
 import styles from './estagio.module.css';
 
 export const metadata = {
-    title: 'Estágios | Bioverse',
+    title: 'Estágios',
     description: 'Oportunidades de estágio na área de Biologia.',
 };
 
