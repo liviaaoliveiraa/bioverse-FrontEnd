@@ -4,7 +4,7 @@ import { SignOutButton, useUser } from '@clerk/nextjs';
 import { ClipboardList, Home, LayoutDashboard, LogOut, Newspaper } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import CenarioSapo from '../../components/CenarioSapo/CenarioSapo';
+import CenarioSapo from '../../../components/CenarioSapo/CenarioSapo';
 import styles from './admin.module.css';
 
 const links = [

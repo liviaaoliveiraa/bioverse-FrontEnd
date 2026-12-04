@@ -11,6 +11,29 @@ export const metadata = {
     title: 'Sobre nós',
 };
 
+const tecnologias = [
+    {
+        nome: 'React',
+        descricao: 'Biblioteca JavaScript para criar interfaces de usuário reutilizáveis.',
+    },
+    {
+        nome: 'Next.js',
+        descricao: 'Framework baseado em React para estruturar aplicações web.',
+    },
+    {
+        nome: 'Node.js',
+        descricao: 'Ambiente que permite executar JavaScript fora do navegador.',
+    },
+    {
+        nome: 'Prisma',
+        descricao: 'ORM que facilita a comunicação entre a aplicação e o banco de dados.',
+    },
+    {
+        nome: 'PostgreSQL',
+        descricao: 'Sistema de banco de dados relacional que armazena e organiza dados.',
+    },
+];
+
 async function buscarEquipe() {
     const dados = await chamarApi('/membros-equipe', { cache: 'no-store' });
 
@@ -97,13 +120,22 @@ export default async function SobrePage() {
                     </div>
 
                     <aside className={styles.objetivo}>
-                        <span className={styles.flor}>✿</span>
-                        <h3>Nosso objetivo</h3>
-                        <p>
-                            Incentivar a aprendizagem, aproximar a Biologia
-                            do cotidiano e apresentar possibilidades de
-                            formação e atuação profissional na área.
-                        </p>
+                        <div className={styles.objetivoBalao}>
+                            <h3>Nosso objetivo</h3>
+                            <p>
+                                Incentivar a aprendizagem, aproximar a Biologia
+                                do cotidiano e apresentar possibilidades de
+                                formação e atuação profissional na área.
+                            </p>
+                        </div>
+                        <Image
+                            src="/frog.gif"
+                            alt="Sapinho falando sobre o objetivo do projeto"
+                            width={300}
+                            height={225}
+                            unoptimized
+                            className={styles.objetivoSapo}
+                        />
                     </aside>
                 </section>
 
@@ -167,11 +199,12 @@ export default async function SobrePage() {
                     </p>
 
                     <div className={styles.tecnologias}>
-                        <span>React</span>
-                        <span>Next.js</span>
-                        <span>Node.js</span>
-                        <span>Prisma</span>
-                        <span>PostgreSQL</span>
+                        {tecnologias.map((tecnologia) => (
+                            <article className={styles.tecnologia} key={tecnologia.nome}>
+                                <h3>{tecnologia.nome}</h3>
+                                <p>{tecnologia.descricao}</p>
+                            </article>
+                        ))}
                     </div>
                 </section>
 

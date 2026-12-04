@@ -32,6 +32,21 @@
             "react": "recommended"
         }
     },
+    "overrides": [
+        {
+            "includes": [
+                "src/app/login/clerk.module.css",
+                "src/app/estagio/estagio.module.css"
+            ],
+            "linter": {
+                "rules": {
+                    "complexity": {
+                        "noImportantStyles": "off"
+                    }
+                }
+            }
+        }
+    ],
     "assist": {
         "actions": {
             "source": {

@@ -2,7 +2,7 @@
     min-height: 100vh;
     background: #f8f3df;
     color: #344b35;
-    font-family: 'Agrave Pro', sans-serif;
+    font-family: 'Mulish', sans-serif;
     overflow: hidden;
     margin-top: -88px;
 }
@@ -46,6 +46,10 @@
     font-size: 12px;
     font-weight: 900;
     letter-spacing: 2.5px;
+}
+
+.subtitulo {
+    font-family: 'Mulish', sans-serif;
 }
 
 .heroTitulo {
@@ -125,7 +129,9 @@
     max-width: 570px;
     margin: 0 auto;
     color: #53644c;
+    font-family: 'Agrave Pro', sans-serif;
     font-size: 17px;
+    font-weight: 700;
     line-height: 1.7;
 }
 
@@ -169,6 +175,7 @@
 .final h2 {
     margin: 12px 0 18px;
     color: #344b35;
+    font-family: 'Agrave Pro', sans-serif;
     font-size: clamp(28px, 4vw, 38px);
     font-weight: 900;
 }
@@ -184,17 +191,57 @@
 }
 
 .objetivo {
-    padding: 30px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(80px, 10vw, 120px);
+    align-items: end;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
 }
 
-.flor {
-    color: #a47d82;
-    font-size: 38px;
+.objetivoBalao {
+    position: relative;
+    padding: 20px 24px;
+    border: 3px solid #7bc171;
+    border-radius: 20px;
+    background: #fff8e8;
+    box-shadow: 0 6px 16px rgba(30, 55, 45, 0.2);
+    color: #2d4233;
+    font-size: 16px;
+    line-height: 1.55;
 }
 
-.objetivo h3 {
-    margin: 10px 0;
+.objetivoBalao::after {
+    position: absolute;
+    top: 50%;
+    right: -12px;
+    width: 20px;
+    height: 20px;
+    transform: translateY(-50%) rotate(135deg);
+    border-top: 3px solid #7bc171;
+    border-left: 3px solid #7bc171;
+    background: #fff8e8;
+    content: '';
+}
+
+.objetivoBalao h3 {
+    margin: 0 0 8px;
+    color: #344b35;
+    font-family: 'Agrave Pro', sans-serif;
     font-size: 23px;
+}
+
+.objetivoBalao p {
+    margin: 0;
+}
+
+.objetivoSapo {
+    display: block;
+    width: clamp(80px, 10vw, 120px);
+    height: auto;
+    image-rendering: pixelated;
 }
 
 .equipe,
@@ -274,6 +321,7 @@
 .infoMembro h3 {
     margin: 0 0 9px;
     color: #344b35;
+    font-family: 'Agrave Pro', sans-serif;
     font-size: 19px;
     font-weight: 900;
 }
@@ -284,8 +332,11 @@
     border-radius: 5px;
     background: #e7ebd4;
     color: #587b60;
-    font-size: 12px;
+    font-family: 'Mulish', sans-serif;
+    font-size: 9px;
     font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
 }
 
 .infoMembro p {
@@ -313,7 +364,9 @@
 .professorCard h3 {
     margin: 10px 0;
     color: #344b35;
+    font-family: 'Agrave Pro', sans-serif;
     font-size: 22px;
+    font-weight: 900;
 }
 
 .final {
@@ -328,21 +381,49 @@
 }
 
 .tecnologias {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 12px;
     margin-top: 25px;
 }
 
-.tecnologias span {
-    padding: 8px 15px;
+.tecnologia {
+    padding: 14px;
     border: 2px solid #71834e;
-    border-radius: 6px;
+    border-radius: 16px;
     background: #fffaf0;
     color: #344b35;
-    font-size: 13px;
+    font-family: 'Mulish', sans-serif;
+    text-align: center;
+    box-shadow: 4px 5px 0 #b7c49b;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tecnologia:hover {
+    transform: translateY(-5px);
+    box-shadow: 6px 7px 0 #b7c49b;
+}
+
+.tecnologia h3 {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 5px 12px;
+    border-radius: 5px;
+    background: #e7ebd4;
+    color: #587b60;
+    font-family: 'Mulish', sans-serif;
+    font-size: 10px;
     font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.tecnologia p {
+    margin: 0;
+    font-family: 'Agrave Pro', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
 }
 
 .rodape {
@@ -398,6 +479,26 @@
         grid-template-columns: 1fr;
     }
 
+    .objetivo {
+        grid-template-columns: minmax(0, 1fr) clamp(64px, 18vw, 90px);
+        gap: 2px;
+    }
+
+    .objetivoBalao {
+        padding: 14px 16px;
+        font-size: 15px;
+    }
+
+    .objetivoBalao::after {
+        right: -9px;
+        width: 14px;
+        height: 14px;
+    }
+
+    .objetivoSapo {
+        width: clamp(64px, 18vw, 90px);
+    }
+
     .cardMembro {
         flex-basis: 100%;
         max-width: 330px;
@@ -405,5 +506,15 @@
 
     .final {
         padding: 30px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tecnologia {
+        transition: none;
+    }
+
+    .tecnologia:hover {
+        transform: none;
     }
 }

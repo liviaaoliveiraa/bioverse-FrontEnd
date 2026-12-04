@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { requireAdmin } from '../../../lib/auth.js';
+import { requireAdmin } from '../../../../lib/auth.js';
 import styles from '../../admin.module.css';
 import { buscarSimuladoAdmin, listarQuestoesAdmin } from '../actions.js';
 import QuestoesManager from '../QuestoesManager.jsx';

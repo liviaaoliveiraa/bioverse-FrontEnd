@@ -1,20 +1,20 @@
 'use client';
 
-import { useEffect } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { usePathname } from 'next/navigation';
 import {
-  X,
-  Home,
-  Newspaper,
-  Info,
   Briefcase,
-  Lightbulb,
-  GraduationCap,
   ClipboardCheck,
+  GraduationCap,
+  Home,
+  Info,
+  Lightbulb,
+  Newspaper,
   Video,
+  X,
 } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
 import escritaImg from '../../assets/escrita.png';
 import styles from './Drawer.module.css';
 
@@ -32,7 +32,6 @@ const LINKS = [
 export default function Drawer({ isOpen, onClose, onNavigate }) {
   const pathname = usePathname();
 
-  // fecha com ESC
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -40,7 +39,6 @@ export default function Drawer({ isOpen, onClose, onNavigate }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [isOpen, onClose]);
 
-  // trava o scroll da página enquanto está aberto
   useEffect(() => {
     if (!isOpen) return;
     const prev = document.body.style.overflow;
@@ -49,12 +47,6 @@ export default function Drawer({ isOpen, onClose, onNavigate }) {
       document.body.style.overflow = prev;
     };
   }, [isOpen]);
-
-  // fecha ao trocar de página
-  useEffect(() => {
-    onClose();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
 
   return (
     <div className={styles.drawerTheme}>
