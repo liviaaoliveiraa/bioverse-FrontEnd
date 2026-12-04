@@ -1,12 +1,13 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import Link from 'next/link';
-import { toast } from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
-import { excluirNoticia } from './actions.js';
+import { useMemo, useState, useTransition } from 'react';
+import { toast } from 'react-hot-toast';
 import styles from '../admin.module.css';
+import ConfirmarExclusao from '../ConfirmarExclusao.jsx';
+import { excluirNoticia } from './actions.js';
 
 function publicada(noticia) {
     return Boolean(noticia.publicado ?? noticia.publicada ?? noticia.status === 'publicada');
@@ -23,6 +24,7 @@ export default function NoticiasTable({ noticias }) {
     const [filtro, setFiltro] = useState('todas');
     const [categoriaSelecionada, setCategoriaSelecionada] = useState('');
     const [excluindo, iniciarTransicao] = useTransition();
+    const [noticiaParaExcluir, setNoticiaParaExcluir] = useState(null);
 
     const categorias = useMemo(() => [...new Set(
         noticias
@@ -38,11 +40,17 @@ export default function NoticiasTable({ noticias }) {
     }), [noticias, busca, filtro, categoriaSelecionada]);
 
     function excluir(id, titulo) {
-        if (!window.confirm(`Tem certeza que deseja excluir "${titulo}"? Essa ação não pode ser desfeita.`)) return;
+        setNoticiaParaExcluir({ id, titulo });
+    }
+
+    function confirmarExclusao() {
+        if (!noticiaParaExcluir || excluindo) return;
+
         iniciarTransicao(async () => {
             try {
-                await excluirNoticia(id);
+                await excluirNoticia(noticiaParaExcluir.id);
                 toast.success('Notícia excluída.');
+                setNoticiaParaExcluir(null);
                 router.refresh();
             } catch (erro) {
                 toast.error(erro instanceof Error ? erro.message : 'Não foi possível excluir a notícia.');
@@ -130,6 +138,18 @@ export default function NoticiasTable({ noticias }) {
                 </table>
                 {filtradas.length === 0 && <p className={styles.emptyState}>{noticias.length ? 'Nenhuma notícia corresponde à busca ou ao filtro.' : 'Ainda não há notícias cadastradas.'}</p>}
             </div>
+            <ConfirmarExclusao
+                open={Boolean(noticiaParaExcluir)}
+                title="Excluir notícia?"
+                description={
+                    noticiaParaExcluir
+                        ? `Tem certeza que deseja excluir "${noticiaParaExcluir.titulo}"? Essa ação não pode ser desfeita.`
+                        : ''
+                }
+                pending={excluindo}
+                onCancel={() => setNoticiaParaExcluir(null)}
+                onConfirm={confirmarExclusao}
+            />
         </section>
     );
 }

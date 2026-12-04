@@ -223,6 +223,11 @@
 }
 
 @media (max-width: 768px) {
+  .sparklesLayer {
+    right: -5%;
+    left: -5%;
+  }
+
   .logoFrame {
     width: min(480px, 88%);
   }

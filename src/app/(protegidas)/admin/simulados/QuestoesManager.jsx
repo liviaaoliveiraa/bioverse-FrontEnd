@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, useTransition } from 'react';
 import { Check, Pencil, Plus, Trash2 } from 'lucide-react';
-import { toast } from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
+import { useState, useTransition } from 'react';
+import { toast } from 'react-hot-toast';
+import styles from '../admin.module.css';
+import ConfirmarExclusao from '../ConfirmarExclusao.jsx';
 import { excluirQuestao } from './actions.js';
 import QuestaoForm from './QuestaoForm.jsx';
-import styles from '../admin.module.css';
 
 function letraAlternativa(indice) {
     return String.fromCharCode(65 + indice);
@@ -30,16 +31,22 @@ export default function QuestoesManager({ simuladoId, questoes }) {
     const [criando, setCriando] = useState(false);
     const [editandoId, setEditandoId] = useState(null);
     const [excluindo, iniciarTransicao] = useTransition();
+    const [questaoParaExcluir, setQuestaoParaExcluir] = useState(null);
     const questaoEditada = questoes.find((questao) => questao.id === editandoId);
     const proximaOrdem = questoes.reduce((maior, questao) => Math.max(maior, questao.ordem), 0) + 1;
 
     function excluir(questao) {
-        if (!window.confirm('Excluir esta questão? Essa ação não pode ser desfeita.')) return;
+        setQuestaoParaExcluir(questao);
+    }
+
+    function confirmarExclusao() {
+        if (!questaoParaExcluir || excluindo) return;
 
         iniciarTransicao(async () => {
             try {
-                await excluirQuestao(questao.id, simuladoId);
+                await excluirQuestao(questaoParaExcluir.id, simuladoId);
                 toast.success('Questão excluída.');
+                setQuestaoParaExcluir(null);
                 router.refresh();
             } catch (erro) {
                 toast.error(erro instanceof Error ? erro.message : 'Não foi possível excluir a questão.');
@@ -135,6 +142,18 @@ export default function QuestoesManager({ simuladoId, questoes }) {
                     <p className={styles.emptyState}>Este simulado ainda não tem questões.</p>
                 )}
             </div>
+            <ConfirmarExclusao
+                open={Boolean(questaoParaExcluir)}
+                title="Excluir questão?"
+                description={
+                    questaoParaExcluir
+                        ? `Tem certeza que deseja excluir a questão ${questaoParaExcluir.ordem}? Essa ação não pode ser desfeita.`
+                        : ''
+                }
+                pending={excluindo}
+                onCancel={() => setQuestaoParaExcluir(null)}
+                onConfirm={confirmarExclusao}
+            />
         </section>
     );
 }

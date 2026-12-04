@@ -2,11 +2,14 @@ import './globals.css';
 import { ptBR } from '@clerk/localizations';
 import { ClerkProvider } from '@clerk/nextjs';
 import { Toaster } from 'react-hot-toast';
-import Header from '../components/Header/Header';
 import SiteFooter from '../components/Footer/SiteFooter.jsx';
+import Header from '../components/Header/Header';
 
 export const metadata = {
     title: 'FrontEnd - Codeverse',
+    icons: {
+        icon: '/elemento.png',
+    },
 };
 
 export default function RootLayout({ children }) {
