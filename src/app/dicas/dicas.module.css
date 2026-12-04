@@ -5,14 +5,17 @@
     min-height: 100vh;
     margin-top: -88px;
     padding: 120px 20px 40px;
-    background: #e9e4c9;
+    background: #719b9b;
     font-family: 'Agrave Pro', sans-serif;
 }
 
 .fundoCenario {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
     z-index: 0;
+    height: 100vh;
     pointer-events: none;
 }
 
