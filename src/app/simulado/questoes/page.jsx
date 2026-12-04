@@ -4,6 +4,10 @@ import { chamarApi } from '../../lib/api.js';
 import QuestoesSimulado from './QuestoesSimulado';
 import styles from './questoes.module.css';
 
+export const metadata = {
+    title: 'Questões do simulado',
+};
+
 function validarQuestoes(questoes) {
   if (questoes.some((questao) => (
     !Number.isFinite(questao.id)

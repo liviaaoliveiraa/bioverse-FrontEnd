@@ -6,7 +6,10 @@ import SiteFooter from '../components/Footer/SiteFooter.jsx';
 import Header from '../components/Header/Header';
 
 export const metadata = {
-    title: 'FrontEnd - Codeverse',
+    title: {
+        default: 'BioVerse',
+        template: '%s | BioVerse',
+    },
     icons: {
         icon: '/elemento.png',
     },

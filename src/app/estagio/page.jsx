@@ -13,6 +13,7 @@ import { chamarApi } from '../lib/api';
 import styles from './estagio.module.css';
 
 export const metadata = {
+    title: 'Estágios',
     description: 'Oportunidades de estágio na área de Biologia.',
 };
 

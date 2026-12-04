@@ -5,6 +5,10 @@ import styles from './admin.module.css';
 import { listarNoticiasAdmin } from './noticias/actions.js';
 import { listarQuestoesAdmin } from './simulados/actions.js';
 
+export const metadata = {
+    title: 'Painel administrativo',
+};
+
 function extrairNoticias(resposta) {
     if (Array.isArray(resposta)) return resposta;
     if (Array.isArray(resposta?.noticias)) return resposta.noticias;

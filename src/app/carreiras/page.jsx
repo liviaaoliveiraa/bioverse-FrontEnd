@@ -3,6 +3,10 @@ import CarreirasClient from './CarreirasClient';
 
 export const dynamic = 'force-dynamic';
 
+export const metadata = {
+    title: 'Carreiras',
+};
+
 const CAMPOS_LISTA = ['cursos_relacionados', 'profissoes', 'habilidades'];
 
 async function buscarCarreiras() {
