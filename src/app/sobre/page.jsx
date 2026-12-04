@@ -7,6 +7,10 @@ import styles from './sobre.module.css';
 
 export const dynamic = 'force-dynamic';
 
+export const metadata = {
+    title: 'Sobre nós',
+};
+
 async function buscarEquipe() {
     const dados = await chamarApi('/membros-equipe', { cache: 'no-store' });
 

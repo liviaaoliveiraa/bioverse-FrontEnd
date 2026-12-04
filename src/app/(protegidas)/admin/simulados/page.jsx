@@ -3,6 +3,10 @@ import styles from '../admin.module.css';
 import { listarSimuladosAdmin } from './actions.js';
 import SimuladosTable from './SimuladosTable.jsx';
 
+export const metadata = {
+    title: 'Gerenciar simulados',
+};
+
 export default async function AdminSimuladosPage() {
     await requireAdmin();
     let simulados = [];

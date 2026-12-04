@@ -6,6 +6,10 @@ import styles from './dicas.module.css';
 
 export const dynamic = 'force-dynamic';
 
+export const metadata = {
+    title: 'Dicas de estudo',
+};
+
 async function buscarDicas() {
   const dados = await chamarApi('/dicas', { cache: 'no-store' });
 

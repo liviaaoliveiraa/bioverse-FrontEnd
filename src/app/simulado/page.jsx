@@ -3,6 +3,10 @@ import Link from 'next/link';
 import CenarioSakura from '../../components/CenarioSakura/CenarioSakura';
 import styles from './simulado.module.css';
 
+export const metadata = {
+    title: 'Simulado',
+};
+
 const FORMATOS = [
   {
     href: '/dicas',

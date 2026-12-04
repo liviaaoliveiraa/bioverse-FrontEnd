@@ -4,6 +4,10 @@ import styles from '../../admin.module.css';
 import { buscarSimuladoAdmin, listarQuestoesAdmin } from '../actions.js';
 import QuestoesManager from '../QuestoesManager.jsx';
 
+export const metadata = {
+    title: 'Questões do simulado',
+};
+
 function validarQuestoes(questoes, simuladoId) {
     if (questoes.some((questao) => (
         !questao

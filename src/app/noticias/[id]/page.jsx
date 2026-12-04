@@ -4,6 +4,10 @@ import { notFound } from 'next/navigation';
 import { buscarNoticias } from '../../lib/noticias.js';
 import styles from './noticia.module.css';
 
+export const metadata = {
+    title: 'Notícia',
+};
+
 export default async function NoticiaPage({ params }) {
     const { id } = await params;
     const noticias = await buscarNoticias();
