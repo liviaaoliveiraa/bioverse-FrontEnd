@@ -96,6 +96,7 @@ export default function Header({ children }) {
     const [searchQuery, setSearchQuery] = useState('');
 
     const searchInputRef = useRef(null);
+    const previousSignedInRef = useRef(null);
     const pathname = usePathname();
     const router = useRouter();
 
@@ -121,6 +122,16 @@ export default function Header({ children }) {
     useEffect(() => {
         if (pathname) closeDrawer();
     }, [pathname, closeDrawer]);
+
+    useEffect(() => {
+        if (!isLoaded) return;
+
+        if (previousSignedInRef.current === false && isSignedIn) {
+            window.location.reload();
+        }
+
+        previousSignedInRef.current = isSignedIn;
+    }, [isLoaded, isSignedIn]);
 
     useEffect(() => {
         if (isSearchOpen) {
